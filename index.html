@@ -47,8 +47,9 @@ button{border:0;border-radius:11px;padding:13px 17px;font-weight:750;font-size:.
 </main>
 <script>
 const DB_NAME='rom-patcher-test-db', STORE='roms', KEY='boundless-black-2';
-const BASE='https://raw.githubusercontent.com/Aprilegambe/ROM-Patcher_Test/main/';
-const FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Aprilegambe/ROM-Patcher_Test@main/';
+const BASE='https://aprilegambe.github.io/ROM-Patcher_Test/';
+const FALLBACK_BASE='https://raw.githubusercontent.com/Aprilegambe/ROM-Patcher_Test/main/';
+const LAST_FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Aprilegambe/ROM-Patcher_Test@main/';
 const PATCHES={
  eng:{path:'ENG/boundless-black-2-v1.1.0.xdelta',name:'Boundless ENG',ext:'xdelta'},
  ita:{path:'ITA/BB2_1.1.0_ITA.xdelta',name:'Boundless ITA',ext:'xdelta'},
@@ -99,12 +100,12 @@ function makeWorker(){
  return worker;
 }
 async function downloadPatch(info,index,total){
- const urls=[BASE+info.path,FALLBACK_BASE+info.path];
+ const urls=[BASE+info.path,FALLBACK_BASE+info.path,LAST_FALLBACK_BASE+info.path];
  let lastError;
  for(let source=0;source<urls.length;source++){
   const url=urls[source];
   try{
-   setStatus('Download patch '+index+'/'+total+': '+info.name+' · connessione '+(source===0?'CDN':'GitHub di riserva')+'…');
+   setStatus('Download patch '+index+'/'+total+': '+info.name+' · connessione '+(source===0?'GitHub Pages':'GitHub Raw / CDN di riserva')+'…');
    const response=await fetch(url,{cache:'force-cache'});
    if(!response.ok)throw new Error('HTTP '+response.status);
    const length=Number(response.headers.get('content-length'))||0;
@@ -131,7 +132,7 @@ async function downloadPatch(info,index,total){
    return joined.buffer;
   }catch(err){
    lastError=err;
-   if(source===0)setStatus('CDN non disponibile ('+err.message+'). Provo il server GitHub…');
+   if(source<urls.length-1)setStatus('Server '+(source===0?'Pages':'Raw')+' non disponibile ('+err.message+'). Provo il successivo…');
   }
  }
  throw new Error('Download non riuscito da CDN e GitHub: '+(lastError?.message||'errore sconosciuto'));
