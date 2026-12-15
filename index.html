@@ -72,33 +72,93 @@ async function loadEngine(){
  for(const file of files)await loadScript(CDN+file);
  if(typeof RomPatcher==='undefined'||typeof BinFile==='undefined')throw new Error('Motore patch non disponibile: librerie caricate ma non accessibili.');
 }
-async function applyOne(inputBuffer,info,index,total){
+const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@master/rom-patcher-js/';
+const ENGINE_FILES=['modules/BinFile.js','modules/HashCalculator.js','modules/RomPatcher.format.ips.js','modules/RomPatcher.format.ups.js','modules/RomPatcher.format.aps_n64.js','modules/RomPatcher.format.aps_gba.js','modules/RomPatcher.format.bps.js','modules/RomPatcher.format.rup.js','modules/RomPatcher.format.ppf.js','modules/RomPatcher.format.bdf.js','modules/RomPatcher.format.pmsr.js','modules/RomPatcher.format.vcdiff.js','RomPatcher.js'];
+function makeWorker(){
+ const source=`
+ const CDN='${CDN}';
+ const FILES=${JSON.stringify(["modules/BinFile.js","modules/HashCalculator.js","modules/RomPatcher.format.ips.js","modules/RomPatcher.format.ups.js","modules/RomPatcher.format.aps_n64.js","modules/RomPatcher.format.aps_gba.js","modules/RomPatcher.format.bps.js","modules/RomPatcher.format.rup.js","modules/RomPatcher.format.ppf.js","modules/RomPatcher.format.bdf.js","modules/RomPatcher.format.pmsr.js","modules/RomPatcher.format.vcdiff.js","RomPatcher.js"])};
+ let ready=false;
+ self.onmessage=async e=>{
+  const d=e.data;
+  if(d.type!=='apply')return;
+  try{
+   if(!ready){
+    for(const f of FILES)importScripts(CDN+f);
+    if(typeof RomPatcher==='undefined'||typeof BinFile==='undefined')throw new Error('Motore patch non disponibile.');
+    ready=true;
+   }
+   self.postMessage({type:'working',index:d.index,name:d.name});
+   const rom=new BinFile(d.input);rom.fileName=d.romName;
+   const pf=new BinFile(d.patch);pf.fileName=d.patchName;
+   const patch=RomPatcher.parsePatchFile(pf);
+   if(!patch)throw new Error('Formato patch non riconosciuto: '+d.name);
+   if(typeof patch.validateSource==='function'&&!patch.validateSource(rom,0))throw new Error('La ROM risultante non è compatibile con la patch '+d.name+'.');
+   const out=RomPatcher.applyPatch(rom,patch,{requireValidation:false,outputSuffix:false});
+   const view=out._u8array;
+   const result=view.buffer.slice(view.byteOffset,view.byteOffset+view.byteLength);
+   self.postMessage({type:'done',index:d.index,buffer:result},[result]);
+  }catch(err){self.postMessage({type:'error',message:err&&err.message?err.message:String(err)})}
+ };
+ `;
+ return new Worker(URL.createObjectURL(new Blob([source],{type:'text/javascript'})));
+}
+async function downloadPatch(info,index,total){
  setStatus('Download patch '+index+'/'+total+': '+info.name+'…');
- const response=await fetch(BASE+info.path);if(!response.ok)throw new Error('Download patch non riuscito ('+response.status+'): '+info.path);
- const patchBuffer=await response.arrayBuffer();
- setStatus('Applicazione '+info.name+' ('+index+'/'+total+')…');
- const rom=new BinFile(inputBuffer);rom.fileName=savedRom.name;
- const patchFile=new BinFile(patchBuffer);patchFile.fileName=info.path.split('/').pop();
- const patch=RomPatcher.parsePatchFile(patchFile);if(!patch)throw new Error('Formato patch non riconosciuto: '+info.name);
- if(typeof patch.validateSource==='function'&&!patch.validateSource(rom,0))throw new Error('La ROM risultante non è compatibile con la patch '+info.name+'. Controlla che la ROM originale sia quella corretta.');
- const out=RomPatcher.applyPatch(rom,patch,{requireValidation:false,outputSuffix:false});
- return out._u8array.buffer.slice(out._u8array.byteOffset,out._u8array.byteOffset+out._u8array.byteLength);
+ const response=await fetch(BASE+info.path,{cache:'force-cache'});
+ if(!response.ok)throw new Error('Download patch non riuscito ('+response.status+'): '+info.path);
+ const length=Number(response.headers.get('content-length'))||0;
+ if(!response.body){return await response.arrayBuffer()}
+ const reader=response.body.getReader(),chunks=[];
+ let loaded=0,joined;
+ if(length)joined=new Uint8Array(length);
+ while(true){
+  const part=await reader.read();if(part.done)break;
+  const chunk=part.value;loaded+=chunk.length;
+  if(joined)joined.set(chunk,loaded-chunk.length);else chunks.push(chunk);
+  const mb=(loaded/1048576).toFixed(1),totalMb=length?(length/1048576).toFixed(1):'?';
+  setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+mb+' / '+totalMb+' MB');
+  const pct=length?loaded/length:0;
+  $('bar').style.width=Math.round(5+((index-1+pct)/total)*18)+'%';
+ }
+ if(joined)return joined.buffer;
+ joined=new Uint8Array(loaded);let offset=0;
+ for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length}
+ return joined.buffer;
+}
+function runWorker(worker,input,patch,info,index){
+ return new Promise((resolve,reject)=>{
+  const onMessage=e=>{
+   const d=e.data;
+   if(d.type==='working'){setStatus('Applicazione '+info.name+' ('+index+')… Il browser sta elaborando la ROM.');$('bar').style.width=Math.round(25+(index-1)*65)+'%'}
+   if(d.type==='done'){worker.removeEventListener('message',onMessage);resolve(d.buffer)}
+   if(d.type==='error'){worker.removeEventListener('message',onMessage);reject(new Error(d.message))}
+  };
+  worker.addEventListener('message',onMessage);
+  worker.postMessage({type:'apply',input,patch,name:info.name,index,romName:savedRom.name,patchName:info.path.split('/').pop()},[input,patch]);
+ });
 }
 $('applyBtn').onclick=async()=>{
  if(!savedRom)return;
  const chosen=document.querySelector('input[name="version"]:checked').value;
  const stages=chosen==='eng'?[PATCHES.eng]:chosen==='ita'?[PATCHES.eng,PATCHES.ita]:[PATCHES.eng,PATCHES.ita,PATCHES.def];
- $('applyBtn').disabled=true;$('progress').style.display='block';$('bar').style.width='5%';
+ $('applyBtn').disabled=true;$('progress').style.display='block';$('bar').style.width='2%';
+ let worker;
  try{
-  setStatus('Preparazione del motore di patch…');await loadEngine();
+  setStatus('Avvio del motore ottimizzato…');
+  worker=makeWorker();
   let buffer=await savedRom.blob.arrayBuffer();
-  for(let i=0;i<stages.length;i++){buffer=await applyOne(buffer,stages[i],i+1,stages.length);$('bar').style.width=Math.round((i+1)/stages.length*90)+'%'}
+  for(let i=0;i<stages.length;i++){
+   const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
+   buffer=await runWorker(worker,buffer,patchBuffer,stages[i],i+1);
+   $('bar').style.width=Math.round(25+(i+1)/stages.length*65)+'%';
+  }
   const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 Definitiva';
   const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   $('bar').style.width='100%';setStatus('Completato! '+chosenName+' è stata generata e il download è partito.','good');
  }catch(e){console.error(e);setStatus('Errore: '+e.message,'bad')}
- finally{$('applyBtn').disabled=!savedRom;setTimeout(()=>$('progress').style.display='none',1500)}
+ finally{if(worker)worker.terminate();$('applyBtn').disabled=!savedRom;setTimeout(()=>$('progress').style.display='none',1500)}
 };
 (async()=>{try{db=await openDB();savedRom=await dbGet();setRomUI();if(savedRom){$('romStatus').textContent='Trovata una ROM salvata in precedenza: non devi ricaricarla.';setStatus('ROM recuperata dalla memoria locale. Scegli la versione da applicare.','good')}else setStatus('Carica una ROM originale per iniziare.')}catch(e){$('savedTag').textContent='Memoria non disponibile';setStatus('Il browser non supporta la memoria locale richiesta: '+e.message,'bad')}})();
 </script>
