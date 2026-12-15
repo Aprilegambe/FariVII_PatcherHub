@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#080b10">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" type="image/png" href="../images/favicon.png">
-<title>Tutorial · Aggiornare Boundless senza perdere il salvataggio</title>
+<title>Tutorial · Aggiornare Boundless senza perdere i progressi</title>
 </head>
 <body>
 <main class="wrap">
@@ -14,7 +14,7 @@
 <a class="brand" href="index.html"><span>Pokémon Boundless Black 2 · ITA</span></a>
 <a class="resource-link discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a>
 </header>
-<nav class="quick-nav">
+<nav class="quick-nav" aria-label="Navigazione">
 <a href="index.html">← Home</a>
 <a href="applica-patch.html">Applica patch</a>
 <a href="https://b4yaa.github.io/boundless-black-2/docs/" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
@@ -23,50 +23,93 @@
 <section class="hero">
 <div>
 <div class="eyebrow">Guida aggiornamento</div>
-<h1>Aggiorna la ROM,<br>non la tua partita.</h1>
-<p>Vuoi installare una nuova versione di Boundless Black 2 senza ricominciare da zero? Segui questi passaggi per conservare il tuo salvataggio.</p>
+<h1>Aggiorna Boundless,<br>non perdere i progressi.</h1>
+<p>Hai aggiornato Boundless Black 2 e non vuoi perdere la tua partita? Nessun problema! Segui questi semplici passaggi.</p>
 </div>
-<img class="art" src="../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Boundless Black 2">
+<img class="art" src="../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2">
 </section>
+
 <section class="card">
 <div class="eyebrow">01 · Prima di tutto</div>
-<h2>Fai una copia del salvataggio</h2>
-<p>Prima di aggiornare la ROM, individua il file di salvataggio della tua partita. Di solito è un file con estensione <code>.sav</code>, salvato nella cartella dell'emulatore.</p>
-<p><strong>Copialo in un posto sicuro</strong> (per esempio sul desktop o in un'altra cartella). Non procedere senza averne una copia.</p>
+<h2>Metti al sicuro la tua partita</h2>
+<p>Prima di fare qualsiasi cosa, dobbiamo salvare una copia della tua partita.</p>
+<ul>
+<li>Apri la cartella in cui si trova il gioco.</li>
+<li>Cerca un file con il nome del gioco e l'estensione <code>.sav</code>.</li>
+<li>Copialo e incollalo sul Desktop.</li>
+</ul>
+<p><strong>Attenzione:</strong> questo è il tuo salvataggio! Non cancellarlo e non modificarlo.</p>
 </section>
+
 <section class="card">
 <div class="eyebrow">02 · Prepara la nuova versione</div>
-<h2>Applica la patch alla ROM originale</h2>
-<p>Usa la ROM richiesta e la pagina <a href="applica-patch.html">Applica patch</a> per ottenere la nuova versione di Boundless. Al termine avrai un nuovo file <code>.nds</code>.</p>
-<p>Non cancellare ancora la vecchia ROM: tienila da parte finché non hai verificato che la partita venga caricata correttamente.</p>
+<h2>Scarica la nuova versione del gioco</h2>
+<ul>
+<li>Torna sul sito di FariVII PatcherHub.</li>
+<li>Apri la sezione <a href="applica-patch.html">Applica patch</a>.</li>
+<li>Carica la ROM originale richiesta.</li>
+<li>Seleziona la versione italiana oppure <strong>ALL IN ONE</strong>.</li>
+<li>Applica la patch e scarica il nuovo gioco.</li>
+</ul>
+<p>A questo punto avrai un nuovo file <code>.nds</code>.</p>
 </section>
+
 <section class="card">
 <div class="eyebrow">03 · Sostituisci la ROM</div>
-<h2>Mantieni lo stesso nome del file</h2>
-<p>Chiudi completamente l'emulatore. Metti la nuova ROM nella cartella del gioco. Ora controlla i nomi dei due file: <strong>il nome della ROM e quello del salvataggio devono essere identici</strong>, cambia solo l'estensione.</p>
-<p>Per esempio, se la nuova ROM si chiama:</p>
+<h2>Sostituisci il vecchio gioco</h2>
+<p>Adesso devi sostituire il vecchio gioco con quello appena aggiornato.</p>
 <ul>
-<li><code>BoundlessBlack2Nuovo.nds</code></li>
+<li>Chiudi completamente l'emulatore.</li>
+<li>Apri la cartella dove si trova il vecchio gioco.</li>
+<li>Sposta il vecchio file <code>.nds</code> in un'altra cartella, oppure conservalo come backup.</li>
+<li>Copia nella stessa cartella il nuovo file <code>.nds</code>.</li>
+<li>Rinomina il nuovo file usando <strong>esattamente lo stesso nome del vecchio</strong>.</li>
 </ul>
-<p>anche il salvataggio deve chiamarsi:</p>
+<p>Per esempio, se prima avevi:</p>
 <ul>
-<li><code>BoundlessBlack2Nuovo.sav</code></li>
+<li><code>BoundlessBlack2.nds</code></li>
+<li><code>BoundlessBlack2.sav</code></li>
 </ul>
-<p>Se i nomi non sono uguali, puoi rinominare il file <code>.sav</code> oppure la ROM. Puoi scegliere tu il nome: l'importante è che la parte prima del punto sia identica in entrambi i file. <strong>Non cambiare le estensioni</strong> <code>.nds</code> e <code>.sav</code>.</p>
+<p>Il nuovo gioco dovrà chiamarsi ancora:</p>
+<ul>
+<li><code>BoundlessBlack2.nds</code></li>
+</ul>
+<p><strong>Non devi cambiare il nome del file <code>.sav</code>!</strong> La parte del nome prima del punto deve essere identica per la ROM e per il salvataggio. Non modificare le estensioni <code>.nds</code> e <code>.sav</code>.</p>
 </section>
+
 <section class="card">
 <div class="eyebrow">04 · Avvia e verifica</div>
-<h2>Controlla che la partita sia presente</h2>
-<p>Riapri l'emulatore e avvia la nuova ROM. Se il salvataggio è nella cartella corretta e il nome corrisponde, dovresti poter riprendere dal punto in cui eri arrivato.</p>
-<p>Se l'emulatore mostra una nuova partita, <strong>non salvare sopra il vecchio file</strong>: chiudi il gioco e controlla che il file <code>.sav</code> sia ancora presente, nella cartella giusta e con lo stesso nome della ROM.</p>
+<h2>Avvia il gioco!</h2>
+<p>Apri l'emulatore e avvia la nuova versione di Boundless Black 2.</p>
+<p>Se hai fatto tutto correttamente, dovresti ritrovare la tua vecchia partita, con gli stessi Pokémon, gli stessi progressi e gli stessi salvataggi.</p>
 </section>
+
+<section class="card">
+<div class="eyebrow">05 · Problemi con il salvataggio?</div>
+<h2>E se non trovo più la mia partita?</h2>
+<p>Niente panico!</p>
+<ul>
+<li>Chiudi il gioco senza salvare.</li>
+<li>Controlla che il file <code>.sav</code> sia ancora nella cartella.</li>
+<li>Controlla che abbia lo stesso nome del file <code>.nds</code>.</li>
+<li>Se necessario, ripristina la copia del salvataggio che avevi messo sul Desktop.</li>
+</ul>
+</section>
+
+<aside class="notice">
+<b>Importante</b>
+<p>Conserva sempre una copia del vecchio salvataggio. La compatibilità non è garantita se una nuova versione del gioco introduce modifiche incompatibili con le partite precedenti.</p>
+<p>Questa guida riguarda i normali salvataggi <code>.sav</code>, non gli stati rapidi (<em>Save State</em>).</p>
+</aside>
+
 <aside class="notice">
 <b>Hai bisogno di una mano?</b>
-<p>Se hai dubbi o qualcosa non funziona, chiedi supporto sul nostro server Discord: ti aiuteremo volentieri!</p>
+<p>Se hai dubbi o hai riscontrato un problema durante l'aggiornamento, chiedi aiuto sul nostro Discord!</p>
 <a class="resource-link discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Chiedi su Discord ↗</a>
 </aside>
+
 <footer class="site-footer">
-<p><strong>Boundless Black 2</strong> · Guida per aggiornare la ROM mantenendo il salvataggio.</p>
+<p><strong>Boundless Black 2</strong> · Guida per aggiornare il gioco mantenendo i tuoi progressi.</p>
 </footer>
 </main>
 </body>
