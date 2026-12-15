@@ -64,16 +64,6 @@ function setRomUI(){const has=!!savedRom;$('savedTag').textContent=has?'ROM salv
 $('romFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;savedRom={name:f.name,blob:f};$('romName').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';$('saveBtn').disabled=false;$('romStatus').textContent='File selezionato. Premi “Salva ROM” per conservarlo.'});
 $('saveBtn').onclick=async()=>{const f=$('romFile').files[0];if(!f)return;try{await dbPut({name:f.name,blob:f});savedRom={name:f.name,blob:f};setRomUI();$('romStatus').textContent='ROM salvata correttamente in questo browser.';$('saveBtn').disabled=true}catch(e){$('romStatus').textContent='Impossibile salvare la ROM: '+e.message}};
 $('removeBtn').onclick=async()=>{await dbDelete();savedRom=null;$('romFile').value='';$('saveBtn').disabled=true;setRomUI();$('romStatus').textContent='ROM rimossa dalla memoria locale.';setStatus('Carica una ROM originale per iniziare.')};
-function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Impossibile caricare il motore patch: '+url));document.head.appendChild(s)})}
-const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@master/rom-patcher-js/';
-async function loadEngine(){
- if(typeof RomPatcher!=='undefined'&&typeof BinFile!=='undefined')return;
- const files=['modules/BinFile.js','modules/HashCalculator.js','modules/RomPatcher.format.ips.js','modules/RomPatcher.format.ups.js','modules/RomPatcher.format.aps_n64.js','modules/RomPatcher.format.aps_gba.js','modules/RomPatcher.format.bps.js','modules/RomPatcher.format.rup.js','modules/RomPatcher.format.ppf.js','modules/RomPatcher.format.bdf.js','modules/RomPatcher.format.pmsr.js','modules/RomPatcher.format.vcdiff.js','RomPatcher.js'];
- for(const file of files)await loadScript(CDN+file);
- if(typeof RomPatcher==='undefined'||typeof BinFile==='undefined')throw new Error('Motore patch non disponibile: librerie caricate ma non accessibili.');
-}
-const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@master/rom-patcher-js/';
-const ENGINE_FILES=['modules/BinFile.js','modules/HashCalculator.js','modules/RomPatcher.format.ips.js','modules/RomPatcher.format.ups.js','modules/RomPatcher.format.aps_n64.js','modules/RomPatcher.format.aps_gba.js','modules/RomPatcher.format.bps.js','modules/RomPatcher.format.rup.js','modules/RomPatcher.format.ppf.js','modules/RomPatcher.format.bdf.js','modules/RomPatcher.format.pmsr.js','modules/RomPatcher.format.vcdiff.js','RomPatcher.js'];
 function makeWorker(){
  const source=`
  const CDN='${CDN}';
