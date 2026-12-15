@@ -36,7 +36,7 @@ button{border:0;border-radius:11px;padding:13px 17px;font-weight:750;font-size:.
  <div class="choices">
   <label class="choice"><input type="radio" name="version" value="eng" checked><span><strong>Boundless ENG</strong><small>ROM originale → patch inglese</small></span></label>
   <label class="choice"><input type="radio" name="version" value="ita"><span><strong>Boundless ITA</strong><small>ROM originale → inglese → italiano</small></span></label>
-  <label class="choice"><input type="radio" name="version" value="def"><span><strong>Boundless Definitiva</strong><small>ROM originale → inglese → italiano → Definitiva</small></span></label>
+  <label class="choice"><input type="radio" name="version" value="def"><span><strong>Boundless ALL IN ONE</strong><small>ROM originale → inglese → italiano → ALL IN ONE</small></span></label>
  </div>
  <button id="applyBtn" type="button" disabled>Applica la versione selezionata</button>
  <div id="status" class="status">Carica o recupera una ROM salvata per iniziare.</div>
@@ -51,7 +51,7 @@ const LAST_FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Aprilegambe/ROM-Patcher_Te
 const PATCHES={
  eng:{path:'ENG/boundless-black-2-v1.1.0.xdelta',name:'Boundless ENG',ext:'xdelta'},
  ita:{path:'ITA/BB2_1.1.0_ITA.xdelta',name:'Boundless ITA',ext:'xdelta'},
- def:{path:'DEFINITIVA/BB2_1.1.0_DEFINITIVA.bps',name:'Boundless Definitiva',ext:'bps'}
+ def:{path:'DEFINITIVA/BB2_1.1.0_DEFINITIVA.bps',name:'Boundless ALL IN ONE',ext:'bps'}
 };
 let savedRom=null,db;
 const $=id=>document.getElementById(id);
@@ -159,7 +159,7 @@ $('applyBtn').onclick=async()=>{
    const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
    buffer=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
   }
-  const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 Definitiva';
+  const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 ALL IN ONE';
   const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   setStatus('Completato! '+chosenName+' è stata generata e il download è partito.','good');
