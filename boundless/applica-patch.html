@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Applica patch · Boundless Black 2</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--panel2:#1b263b;--line:#2b3850;--text:#edf2fa;--muted:#9aa9bf;--accent:#70a5ff;--good:#39c98a;--bad:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182642 0,#0b1020 58%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:32px 16px}
+main{width:min(720px,100%);margin:auto}.top{text-align:center;margin:10px 0 28px}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.top h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;margin:10px 0}.top p{color:var(--muted);margin:0}
+.card{background:linear-gradient(180deg,#172238,#121a2b);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 18px 55px #0003}
+h2{font-size:1.08rem;margin:0 0 14px}.sub{color:var(--muted);font-size:.9rem;margin-top:-8px;margin-bottom:16px}
+.filebox{border:1px dashed #536782;border-radius:13px;padding:18px;text-align:center;background:#0e1728}
+input[type=file]{max-width:100%;color:var(--muted)}.filename{margin-top:10px;color:var(--good);font-size:.9rem;overflow-wrap:anywhere}
+.choices{display:grid;gap:10px}.choice{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#10192a;cursor:pointer}.choice:has(input:checked){border-color:var(--accent);background:#172846}.choice input{margin-top:5px;accent-color:var(--accent)}.choice strong{display:block}.choice small{display:block;color:var(--muted);margin-top:2px}
+button{border:0;border-radius:11px;padding:13px 17px;font-weight:750;font-size:.96rem;cursor:pointer;background:var(--accent);color:#071326;width:100%;margin-top:14px}button.secondary{background:#26344c;color:var(--text);border:1px solid var(--line)}button.danger{background:#3a202b;color:#ffb5b5;border:1px solid #75404a}button:disabled{opacity:.45;cursor:not-allowed}
+.status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#0d1728;color:var(--muted);font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tag{font-size:.75rem;padding:4px 8px;border-radius:20px;background:#20334e;color:#a9caff}.foot{text-align:center;color:var(--muted);font-size:.78rem;margin:22px 0}
+@media(max-width:520px){body{padding:18px 12px}.card{padding:17px}.row button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="eyebrow">Boundless Black 2 · v1.1.0</div><h1>Applica le patch</h1><p>Carica la ROM originale e scegli quale versione preparare.</p><p><a href="index.html" style="color:var(--accent)">← Torna a Boundless</a></p></header>
+<section class="card">
+ <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
+ <p class="sub">Caricala una sola volta: verrà conservata in questo browser e su questo dispositivo.</p>
+ <div class="filebox"><input id="romFile" type="file" accept=".nds,.bin,.gba,.zip"><div id="romName" class="filename">Nessuna ROM salvata</div></div>
+ <div class="row"><button id="saveBtn" class="secondary" type="button" disabled>Salva ROM su questo dispositivo</button><button id="removeBtn" class="danger" type="button">Elimina ROM salvata</button></div>
+ <div id="romStatus" class="status">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
+</section>
+<section class="card">
+ <h2>2. Scegli la versione</h2>
+ <p class="sub">Il sito applicherà automaticamente tutte le patch precedenti, nell'ordine corretto.</p>
+ <div class="choices">
+  <label class="choice"><input type="radio" name="version" value="eng" checked><span><strong>Boundless ENG</strong><small>ROM originale → patch inglese</small></span></label>
+  <label class="choice"><input type="radio" name="version" value="ita"><span><strong>Boundless ITA</strong><small>ROM originale → inglese → italiano</small></span></label>
+  <label class="choice"><input type="radio" name="version" value="def"><span><strong>Boundless Definitiva</strong><small>ROM originale → inglese → italiano → Definitiva</small></span></label>
+ </div>
+ <button id="applyBtn" type="button" disabled>Applica la versione selezionata</button>
+ <div id="status" class="status">Carica o recupera una ROM salvata per iniziare.</div>
+</section>
+<p class="foot">Le patch vengono applicate direttamente nel browser. La ROM resta sul tuo dispositivo e non viene caricata su un server.</p>
+</main>
+<script>
+const DB_NAME='rom-patcher-test-db', STORE='roms', KEY='boundless-black-2';
+const BASE='https://aprilegambe.github.io/ROM-Patcher_Test/';
+const FALLBACK_BASE='https://raw.githubusercontent.com/Aprilegambe/ROM-Patcher_Test/main/';
+const LAST_FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Aprilegambe/ROM-Patcher_Test@main/';
+const PATCHES={
+ eng:{path:'ENG/boundless-black-2-v1.1.0.xdelta',name:'Boundless ENG',ext:'xdelta'},
+ ita:{path:'ITA/BB2_1.1.0_ITA.xdelta',name:'Boundless ITA',ext:'xdelta'},
+ def:{path:'DEFINITIVA/BB2_1.1.0_DEFINITIVA.bps',name:'Boundless Definitiva',ext:'bps'}
+};
+let savedRom=null,db;
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function dbGet(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(KEY);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
+function dbPut(v){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function dbDelete(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function setStatus(msg,kind=''){ $('status').textContent=msg;$('status').className='status '+kind}
+function setRomUI(){const has=!!savedRom;$('savedTag').textContent=has?'ROM salvata':'Nessuna ROM';$('savedTag').style.color=has?'#39c98a':'';$('romName').textContent=has?savedRom.name+' · '+(savedRom.blob.size/1048576).toFixed(1)+' MB':'Nessuna ROM salvata';$('applyBtn').disabled=!has;$('removeBtn').disabled=!has}
+$('romFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;savedRom={name:f.name,blob:f};$('romName').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';$('saveBtn').disabled=false;$('romStatus').textContent='File selezionato. Premi “Salva ROM” per conservarlo.'});
+$('saveBtn').onclick=async()=>{const f=$('romFile').files[0];if(!f)return;try{await dbPut({name:f.name,blob:f});savedRom={name:f.name,blob:f};setRomUI();$('romStatus').textContent='ROM salvata correttamente in questo browser.';$('saveBtn').disabled=true}catch(e){$('romStatus').textContent='Impossibile salvare la ROM: '+e.message}};
+$('removeBtn').onclick=async()=>{await dbDelete();savedRom=null;$('romFile').value='';$('saveBtn').disabled=true;setRomUI();$('romStatus').textContent='ROM rimossa dalla memoria locale.';setStatus('Carica una ROM originale per iniziare.')};
+const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@master/rom-patcher-js/';
+function makeWorker(){
+ const source=`
+ const CDN='${CDN}';
+ const FILES=${JSON.stringify(["modules/BinFile.js","modules/HashCalculator.js","modules/RomPatcher.format.ips.js","modules/RomPatcher.format.ups.js","modules/RomPatcher.format.aps_n64.js","modules/RomPatcher.format.aps_gba.js","modules/RomPatcher.format.bps.js","modules/RomPatcher.format.rup.js","modules/RomPatcher.format.ppf.js","modules/RomPatcher.format.bdf.js","modules/RomPatcher.format.pmsr.js","modules/RomPatcher.format.vcdiff.js","RomPatcher.js"])};
+ let ready=false;
+ self.onmessage=async e=>{
+  const d=e.data;
+  if(d.type!=='apply')return;
+  try{
+   if(!ready){
+    for(const f of FILES)importScripts(CDN+f);
+    if(typeof RomPatcher==='undefined'||typeof BinFile==='undefined')throw new Error('Motore patch non disponibile.');
+    ready=true;
+   }
+   self.postMessage({type:'working',index:d.index,name:d.name});
+   const rom=new BinFile(d.input);rom.fileName=d.romName;
+   const pf=new BinFile(d.patch);pf.fileName=d.patchName;
+   const patch=RomPatcher.parsePatchFile(pf);
+   if(!patch)throw new Error('Formato patch non riconosciuto: '+d.name);
+   if(typeof patch.validateSource==='function'&&!patch.validateSource(rom,0))throw new Error('La ROM risultante non è compatibile con la patch '+d.name+'.');
+   const out=RomPatcher.applyPatch(rom,patch,{requireValidation:false,outputSuffix:false});
+   const view=out._u8array;
+   const result=view.buffer.slice(view.byteOffset,view.byteOffset+view.byteLength);
+   self.postMessage({type:'done',index:d.index,buffer:result},[result]);
+  }catch(err){self.postMessage({type:'error',message:err&&err.message?err.message:String(err)})}
+ };
+ `;
+ const workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+ const worker=new Worker(workerUrl);
+ URL.revokeObjectURL(workerUrl);
+ return worker;
+}
+async function downloadPatch(info,index,total){
+ const urls=[BASE+info.path,FALLBACK_BASE+info.path,LAST_FALLBACK_BASE+info.path];
+ let lastError;
+ for(let source=0;source<urls.length;source++){
+  const url=urls[source];
+  try{
+   setStatus('Download patch '+index+'/'+total+': '+info.name+' · connessione '+(source===0?'GitHub Pages':'GitHub Raw / CDN di riserva')+'…');
+   const response=await fetch(url,{cache:'force-cache'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const length=Number(response.headers.get('content-length'))||0;
+   if(!response.body)return await response.arrayBuffer();
+   const reader=response.body.getReader(),chunks=[];
+   let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
+   while(true){
+    const part=await reader.read();if(part.done)break;
+    const chunk=part.value;chunks.push(chunk);loaded+=chunk.length;
+    const now=performance.now();
+    if(now-lastPaint>250 || !lastPaint){
+     const mb=(loaded/1048576).toFixed(1),totalMb=length?(length/1048576).toFixed(1):'?';
+     const seconds=Math.max((now-lastTime)/1000,0.001);
+     const speed=((loaded-lastBytes)/1048576/seconds).toFixed(1);
+     setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+mb+' / '+totalMb+' MB · '+speed+' MB/s');
+     lastPaint=now;lastTime=now;lastBytes=loaded;
+    }
+   }
+   const joined=new Uint8Array(loaded);let offset=0;
+   for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length}
+   if(length && loaded!==length)throw new Error('Download incompleto: ricevuti '+loaded+' byte su '+length+'.');
+   return joined.buffer;
+  }catch(err){
+   lastError=err;
+   if(source<urls.length-1)setStatus('Server '+(source===0?'Pages':'Raw')+' non disponibile ('+err.message+'). Provo il successivo…');
+  }
+ }
+ throw new Error('Download non riuscito da CDN e GitHub: '+(lastError?.message||'errore sconosciuto'));
+}
+function runWorker(worker,input,patch,info,index,total){
+ return new Promise((resolve,reject)=>{
+  const onMessage=e=>{
+   const d=e.data;
+   if(d.type==='working'){setStatus('Applicazione '+info.name+' ('+index+')… Il browser sta elaborando la ROM.')}
+   if(d.type==='done'){worker.removeEventListener('message',onMessage);resolve(d.buffer)}
+   if(d.type==='error'){worker.removeEventListener('message',onMessage);reject(new Error(d.message))}
+  };
+  worker.addEventListener('message',onMessage);
+  worker.postMessage({type:'apply',input,patch,name:info.name,index,romName:savedRom.name,patchName:info.path.split('/').pop()},[input,patch]);
+ });
+}
+$('applyBtn').onclick=async()=>{
+ if(!savedRom)return;
+ const chosen=document.querySelector('input[name="version"]:checked').value;
+ const stages=chosen==='eng'?[PATCHES.eng]:chosen==='ita'?[PATCHES.eng,PATCHES.ita]:[PATCHES.eng,PATCHES.ita,PATCHES.def];
+ $('applyBtn').disabled=true;
+ let worker;
+ try{
+  setStatus('Avvio del motore ottimizzato…');
+  worker=makeWorker();
+  let buffer=await savedRom.blob.arrayBuffer();
+  for(let i=0;i<stages.length;i++){
+   const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
+   buffer=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
+  }
+  const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 Definitiva';
+  const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  setStatus('Completato! '+chosenName+' è stata generata e il download è partito.','good');
+ }catch(e){console.error(e);setStatus('Errore: '+e.message,'bad')}
+ finally{if(worker)worker.terminate();$('applyBtn').disabled=!savedRom}
+};
+(async()=>{try{db=await openDB();savedRom=await dbGet();setRomUI();if(savedRom){$('romStatus').textContent='Trovata una ROM salvata in precedenza: non devi ricaricarla.';setStatus('ROM recuperata dalla memoria locale. Scegli la versione da applicare.','good')}else setStatus('Carica una ROM originale per iniziare.')}catch(e){$('savedTag').textContent='Memoria non disponibile';setStatus('Il browser non supporta la memoria locale richiesta: '+e.message,'bad')}})();
+</script>
+</body></html>
