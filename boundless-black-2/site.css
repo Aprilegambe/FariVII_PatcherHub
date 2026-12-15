@@ -17,12 +17,3 @@
   font-size: .95rem !important;
   content: none !important;
 }
-.quick-nav a.tutorial-nav {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-color: #1689a6;
-  background: #0e2b37;
-  color: var(--electric);
-  font-weight: 700;
-}
