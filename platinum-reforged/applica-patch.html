@@ -92,6 +92,61 @@ button.secondary{background:#170e0e;color:var(--text);border-color:#522e2d}
 .section-steps .sub{display:inline-block;margin:4px 0 0;line-height:1.5}
 @media(max-width:720px){.rom-memory>.status{width:100%}.rom-memory>.row{width:100%;display:grid;grid-template-columns:1fr}.rom-memory>.row button{width:100%}.hubbar{gap:14px}.hub-links{gap:7px}.hub-links a{font-size:.82rem}}
 
+
+/* Correzione area di caricamento ROM: input sempre contenuto nel riquadro */
+.filebox.drop{
+ display:block;
+ width:100%;
+ min-width:0;
+ max-width:100%;
+ overflow:hidden;
+ padding:22px 18px;
+ text-align:center;
+}
+.filebox.drop input[type="file"]{
+ display:block;
+ width:100%;
+ min-width:0;
+ max-width:100%;
+ margin:0 auto;
+ padding:0;
+ box-sizing:border-box;
+ font:inherit;
+ text-align:left;
+}
+.filebox.drop input[type="file"]::file-selector-button{
+ max-width:100%;
+ margin:0 12px 0 0;
+ padding:10px 14px;
+ border:1px solid #814341;
+ border-radius:9px;
+ background:#170e0e;
+ color:var(--text);
+ font:inherit;
+ font-weight:700;
+ cursor:pointer;
+}
+.filebox.drop input[type="file"]::file-selector-button:hover{
+ border-color:#e05b55;
+}
+.filebox.drop .filename{
+ display:block;
+ width:100%;
+ min-width:0;
+ margin-top:14px;
+ overflow-wrap:anywhere;
+ word-break:break-word;
+}
+@media(max-width:480px){
+ .filebox.drop{padding:18px 12px}
+ .filebox.drop input[type="file"]{font-size:.82rem}
+ .filebox.drop input[type="file"]::file-selector-button{
+  display:block;
+  margin:0 auto 10px;
+  padding:9px 12px;
+ }
+}
+
 </style>
 </head>
 <body>
