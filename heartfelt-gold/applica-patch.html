@@ -53,6 +53,7 @@ button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}b
 .manual-patch a{color:var(--electric);font-weight:800;text-decoration:none}
 #status.error{color:#ff7373;border-color:#75404a}
 #status.success{color:#39c98a;border-color:#28634e}
+.language-choice{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 16px}.language-choice label{display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;font-weight:700}.language-choice input{accent-color:var(--accent)}
 .rom-memory{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:720px){.rom-memory .row{width:100%}}
 
@@ -89,7 +90,7 @@ button.secondary{background:#17130e;color:var(--text);border-color:#554126}
 <body>
 <main>
 <div class="hubbar"><a class="brand" href="../index.html"><span class="brand-mark">F</span><span>FariVII PatcherHub</span></a><nav class="hub-links"><a href="index.html">Home</a><a href="https://trinsic64.github.io/Heartfelt-Gold/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div>
-<header class="top"><div><div class="eyebrow">Heartfelt Gold · Traduzione italiana</div><h1>Prepara la tua ROM.</h1><p>Carica la ROM originale compatibile di Pokémon HeartGold (USA). Il patcher applicherà automaticamente Heartfelt Gold in inglese e poi la traduzione italiana.</p></div><img class="hero-art" src="../images/Artwork%20Heartfelt%20Gold%20ITA.png" alt="Artwork di Pokémon Heartfelt Gold ITA"></header>
+<header class="top"><div><div class="eyebrow">Heartfelt Gold · Traduzione italiana</div><h1>Prepara la tua ROM.</h1><p>Carica la ROM originale compatibile di Pokémon HeartGold (USA). Potrai scegliere se giocare in inglese oppure applicare anche la traduzione italiana.</p></div><img class="hero-art" src="../images/Artwork%20Heartfelt%20Gold%20ITA.png" alt="Artwork di Pokémon Heartfelt Gold ITA"></header>
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
  <p class="sub">Carica direttamente la ROM originale compatibile di Pokémon HeartGold (USA), versione DS. La ROM verrà conservata solo in questo browser e su questo dispositivo.</p>
@@ -98,7 +99,8 @@ button.secondary{background:#17130e;color:var(--text);border-color:#554126}
 </section>
 <section class="card">
  <h2>2. Applica la traduzione</h2>
- <p class="sub">Il sito applicherà automaticamente le patch necessarie, nell'ordine corretto.</p>
+ <p class="sub">Scegli la lingua desiderata: il sito applicherà automaticamente le patch necessarie.</p>
+ <div class="language-choice" role="group" aria-label="Scegli la lingua"><label><input type="radio" name="outputLanguage" value="eng"> Versione inglese</label><label><input type="radio" name="outputLanguage" value="ita" checked> Versione italiana</label></div>
  <button id="patchBtn" class="primary" type="button" data-format="pipeline" data-suffix="_ITA" disabled>Applica traduzione italiana</button>
  <div id="status" class="status">Carica o recupera una ROM salvata per iniziare.</div>
  <div id="progressWrap" class="progress-wrap" aria-live="polite"><div class="progress-heading"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div></div>
@@ -108,8 +110,8 @@ button.secondary{background:#17130e;color:var(--text);border-color:#554126}
  <h2>Come funziona</h2>
  <div class="section-steps">
   <p><strong>01 · Carica la ROM originale</strong><br><span class="sub">Carica direttamente la ROM originale compatibile di Pokémon HeartGold (USA), versione DS.</span></p>
-  <p><strong>02 · Applica le patch</strong><br><span class="sub">Il patcher applica automaticamente la versione inglese e poi quella italiana.</span></p>
-  <p><strong>03 · Scarica il risultato</strong><br><span class="sub">La ROM tradotta verrà scaricata sul tuo dispositivo. Il file originale resta invariato.</span></p>
+  <p><strong>02 · Applica le patch</strong><br><span class="sub">Per l'inglese viene applicata solo la patch inglese; per l'italiano vengono applicate entrambe le patch, nell'ordine corretto.</span></p>
+  <p><strong>03 · Scarica il risultato</strong><br><span class="sub">La ROM nella lingua scelta verrà scaricata sul tuo dispositivo. Il file originale resta invariato.</span></p>
  </div>
 </section>
 <p class="foot">Pokémon Heartfelt Gold è una ROM hack di Trinsic72. Traduzione italiana a cura di Fari. Il sito distribuisce patch, non file ROM. Pokémon appartiene ai rispettivi proprietari.</p>
