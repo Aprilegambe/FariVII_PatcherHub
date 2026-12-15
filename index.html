@@ -67,10 +67,10 @@ $('removeBtn').onclick=async()=>{await dbDelete();savedRom=null;$('romFile').val
 function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Impossibile caricare il motore patch: '+url));document.head.appendChild(s)})}
 const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@master/rom-patcher-js/';
 async function loadEngine(){
- if(window.RomPatcher&&window.BinFile)return;
+ if(typeof RomPatcher!=='undefined'&&typeof BinFile!=='undefined')return;
  const files=['modules/BinFile.js','modules/HashCalculator.js','modules/RomPatcher.format.ips.js','modules/RomPatcher.format.ups.js','modules/RomPatcher.format.aps_n64.js','modules/RomPatcher.format.aps_gba.js','modules/RomPatcher.format.bps.js','modules/RomPatcher.format.rup.js','modules/RomPatcher.format.ppf.js','modules/RomPatcher.format.bdf.js','modules/RomPatcher.format.pmsr.js','modules/RomPatcher.format.vcdiff.js','RomPatcher.js'];
  for(const file of files)await loadScript(CDN+file);
- if(!window.RomPatcher||!window.BinFile)throw new Error('Motore patch non disponibile');
+ if(typeof RomPatcher==='undefined'||typeof BinFile==='undefined')throw new Error('Motore patch non disponibile: librerie caricate ma non accessibili.');
 }
 async function applyOne(inputBuffer,info,index,total){
  setStatus('Download patch '+index+'/'+total+': '+info.name+'…');
