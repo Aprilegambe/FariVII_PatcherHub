@@ -2,15 +2,26 @@
 'use strict';
 const input=document.getElementById('rom'),drop=document.querySelector('.drop'),button=document.getElementById('patchBtn');
 if(!input||!drop||!button)return;
-const $=id=>document.getElementById(id);const workerUrl=new URL('./patch-worker.js?v=20261215-pipeline1',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
+const $=id=>document.getElementById(id);
+const DB_NAME='rom-patcher-test-db',STORE='roms',ROM_KEY='platinum-reforged';
+let db=null;
+function openRomDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function readSavedRom(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(ROM_KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
+function writeSavedRom(value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+function deleteSavedRom(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM salvata su questo dispositivo':'ROM non salvata';$('romStatus').textContent=selected?(selected._fromStorage?'ROM recuperata dalla memoria locale.':'File selezionato: premi “Salva ROM” per conservarlo.'):'La ROM resta sul dispositivo e non viene caricata su un server.';save.disabled=!selected||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!selected||!selected._fromStorage;}
+const workerUrl=new URL('./patch-worker.js?v=20261215-pipeline1',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
 const stages=[
  {name:'Platinum Reforged ENG',path:'PATCH/INGLESE/platino_reforged_7.3eng.xdelta',format:'xdelta',sourceCrc:'',sourceName:'ROM originale Pokémon Platino compatibile'},
  {name:'Platinum Reforged ITA',path:'PATCH/ITALIANO/PlatinumReforgedITA.bps',format:'bps',sourceCrc:'d2531c10',sourceName:'Pokémon Platinum Reforged 7.3 già patchato'}
 ];
 const status=(m,t='')=>{$('status').textContent=m;$('status').className='status'+(t?' '+t:'');};
 const progress=(m,p)=>{$('progressText').textContent=m;$('progressPercent').textContent=p+'%';$('progressBar').style.width=p+'%';};
-function choose(f){if(running)return;selected=f||null;completed=false;$('selected').textContent=selected?selected.name+' · '+(selected.size/1048576).toFixed(1)+' MiB':'';button.textContent='Applica traduzione italiana';button.disabled=!selected||selected.size>512*1024*1024;$('progressWrap').style.display='none';status(selected&&selected.size>512*1024*1024?'Il file supera il limite di 512 MiB.':'Seleziona la ROM originale compatibile di Pokémon Platino.');if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=null;}
+function choose(f){if(running)return;selected=f||null;completed=false;updateMemoryUI();$('selected').textContent=selected?selected.name+' · '+(selected.size/1048576).toFixed(1)+' MiB':'';button.textContent='Applica traduzione italiana';button.disabled=!selected||selected.size>512*1024*1024;$('progressWrap').style.display='none';status(selected&&selected.size>512*1024*1024?'Il file supera il limite di 512 MiB.':'Seleziona la ROM originale compatibile di Pokémon Platino.');if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=null;}
 input.addEventListener('change',()=>choose(input.files[0]));
+$('saveRomBtn').addEventListener('click',async()=>{if(!selected||!db)return;try{await writeSavedRom({name:selected.name,blob:selected});selected._fromStorage=true;updateMemoryUI();status('ROM salvata correttamente in questo browser.','success');}catch(e){status('Impossibile salvare la ROM: '+e.message,'error');}});
+$('removeRomBtn').addEventListener('click',async()=>{try{await deleteSavedRom();selected=null;input.value='';choose(null);$('selected').textContent='';updateMemoryUI();status('ROM eliminata dalla memoria locale.');}catch(e){status('Impossibile eliminare la ROM: '+e.message,'error');}});
+openRomDB().then(async opened=>{db=opened;const saved=await readSavedRom();if(saved&&saved.blob){const restored=new File([saved.blob],saved.name||'ROM.nds',{type:'application/octet-stream'});restored._fromStorage=true;choose(restored);$('selected').textContent=restored.name+' · '+(restored.size/1048576).toFixed(1)+' MiB';updateMemoryUI();status('ROM recuperata dalla memoria locale. Puoi applicare la patch senza ricaricarla.','success');}else updateMemoryUI();}).catch(e=>{status('Memoria locale non disponibile: '+e.message,'error');});
 ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag');}));
 ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag');}));
 drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
