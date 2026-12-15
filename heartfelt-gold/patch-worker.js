@@ -146,6 +146,23 @@ function applyBps(source, patch, progress, expectedSourceCrc32, expectedSourceNa
   return target;
 }
 
+// Adler-32 required by the VCDIFF decoder when validating each target window.
+// The decoder calls adler32(BinFile, offset, length).
+function adler32(file, offset, length) {
+  const bytes = file._u8array;
+  let a = 1, b = 0;
+  const end = offset + length;
+  for (let blockEnd = Math.min(offset + 5552, end); offset < end; blockEnd = Math.min(offset + 5552, end)) {
+    while (offset < blockEnd) {
+      a += bytes[offset++];
+      b += a;
+    }
+    a %= 65521;
+    b %= 65521;
+  }
+  return (((b << 16) | a) >>> 0);
+}
+
 // Minimal BinFile adapter required by RomPatcher.js's VCDIFF decoder.
 function BinFile(source) {
   this._u8array = typeof source === 'number' ? new Uint8Array(source) : (source instanceof Uint8Array ? source : new Uint8Array(source));
