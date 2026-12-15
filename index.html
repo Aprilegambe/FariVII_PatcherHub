@@ -120,11 +120,11 @@ async function downloadPatch(info,index,total){
  for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length}
  return joined.buffer;
 }
-function runWorker(worker,input,patch,info,index){
+function runWorker(worker,input,patch,info,index,total){
  return new Promise((resolve,reject)=>{
   const onMessage=e=>{
    const d=e.data;
-   if(d.type==='working'){setStatus('Applicazione '+info.name+' ('+index+')… Il browser sta elaborando la ROM.');$('bar').style.width=Math.round(25+(index-1)*65)+'%'}
+   if(d.type==='working'){setStatus('Applicazione '+info.name+' ('+index+')… Il browser sta elaborando la ROM.');$('bar').style.width=Math.round(25+((index-1)/total)*65)+'%'}
    if(d.type==='done'){worker.removeEventListener('message',onMessage);resolve(d.buffer)}
    if(d.type==='error'){worker.removeEventListener('message',onMessage);reject(new Error(d.message))}
   };
@@ -144,7 +144,7 @@ $('applyBtn').onclick=async()=>{
   let buffer=await savedRom.blob.arrayBuffer();
   for(let i=0;i<stages.length;i++){
    const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
-   buffer=await runWorker(worker,buffer,patchBuffer,stages[i],i+1);
+   buffer=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
    $('bar').style.width=Math.round(25+(i+1)/stages.length*65)+'%';
   }
   const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 Definitiva';
