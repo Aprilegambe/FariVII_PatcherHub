@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211536">
+<meta name="theme-color" content="#17130e">
 <meta name="description" content="Applica patch · Pokémon Heartfelt Gold">
 <link rel="icon" type="image/png" href="../images/favicon.png">
 <title>Applica patch · Pokémon Heartfelt Gold</title>
@@ -55,6 +55,35 @@ button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}b
 #status.success{color:#39c98a;border-color:#28634e}
 .rom-memory{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:720px){.rom-memory .row{width:100%}}
+
+/* Tema originale del gioco + rifiniture responsive del layout */
+:root{--panel:#211b12;--panel2:#17130e;--line:#554126;--accent:#d7a64a;--accent-bg:#352813}
+body{background:radial-gradient(ellipse at 75% -15%,#493315 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#2b1b0e 0,transparent 45%),var(--bg)}
+.brand-mark{background:linear-gradient(145deg,#211b12,#17130e);color:#d7a64a;border-color:#554126}
+.hub-links a:hover{border-color:#d7a64a;color:#fff}
+.eyebrow,.top a,.manual-patch a{color:#d7a64a}
+.hero-art{border-color:#554126;background:linear-gradient(145deg,#211b12,#17130e)}
+.card{background:linear-gradient(145deg,#211b12,#17130e);border-color:#554126}
+.filebox{border-color:#8b6935;background:#17130e}
+.choice{background:#17130e;border-color:#554126}
+.choice:hover{border-color:#d7a64a}
+.choice:has(input:checked){border-color:#d7a64a;background:linear-gradient(145deg,#352813,#17130e);box-shadow:0 0 0 1px #d7a64a22}
+.choice input{accent-color:#d7a64a}
+button{background:linear-gradient(100deg,#d7a64a,#b9822d);color:#171008}
+button.secondary{background:#17130e;color:var(--text);border-color:#554126}
+.tag{background:#352813;color:#f0ca7d}
+.status{border-color:#554126;background:#17130e}
+.progress-track{background:#554126}
+.progress-bar{background:linear-gradient(90deg,#d7a64a,#b9822d)}
+.manual-patch a{color:#d7a64a}
+.rom-memory{align-items:stretch}
+.rom-memory>.status{min-width:220px}
+.rom-memory>.row{display:flex;flex:0 1 auto;gap:8px;align-items:center}
+.rom-memory>.row button{flex:0 1 auto;white-space:normal}
+.section-steps p{margin:12px 0;padding:13px 15px;border:1px solid #554126;border-radius:12px;background:#17130e}
+.section-steps .sub{display:inline-block;margin:4px 0 0;line-height:1.5}
+@media(max-width:720px){.rom-memory>.status{width:100%}.rom-memory>.row{width:100%;display:grid;grid-template-columns:1fr}.rom-memory>.row button{width:100%}.hubbar{gap:14px}.hub-links{gap:7px}.hub-links a{font-size:.82rem}}
+
 </style>
 </head>
 <body>
