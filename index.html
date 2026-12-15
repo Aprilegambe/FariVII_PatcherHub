@@ -64,6 +64,7 @@ function setRomUI(){const has=!!savedRom;$('savedTag').textContent=has?'ROM salv
 $('romFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;savedRom={name:f.name,blob:f};$('romName').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';$('saveBtn').disabled=false;$('romStatus').textContent='File selezionato. Premi “Salva ROM” per conservarlo.'});
 $('saveBtn').onclick=async()=>{const f=$('romFile').files[0];if(!f)return;try{await dbPut({name:f.name,blob:f});savedRom={name:f.name,blob:f};setRomUI();$('romStatus').textContent='ROM salvata correttamente in questo browser.';$('saveBtn').disabled=true}catch(e){$('romStatus').textContent='Impossibile salvare la ROM: '+e.message}};
 $('removeBtn').onclick=async()=>{await dbDelete();savedRom=null;$('romFile').value='';$('saveBtn').disabled=true;setRomUI();$('romStatus').textContent='ROM rimossa dalla memoria locale.';setStatus('Carica una ROM originale per iniziare.')};
+const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@master/rom-patcher-js/';
 function makeWorker(){
  const source=`
  const CDN='${CDN}';
@@ -91,7 +92,10 @@ function makeWorker(){
   }catch(err){self.postMessage({type:'error',message:err&&err.message?err.message:String(err)})}
  };
  `;
- return new Worker(URL.createObjectURL(new Blob([source],{type:'text/javascript'})));
+ const workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+ const worker=new Worker(workerUrl);
+ URL.revokeObjectURL(workerUrl);
+ return worker;
 }
 async function downloadPatch(info,index,total){
  setStatus('Download patch '+index+'/'+total+': '+info.name+'…');
