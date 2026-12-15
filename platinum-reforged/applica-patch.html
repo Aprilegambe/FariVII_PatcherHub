@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211536">
+<meta name="theme-color" content="#170e0e">
 <meta name="description" content="Applica patch · Pokémon Platinum Reforged">
 <link rel="icon" type="image/png" href="../images/favicon.png">
 <title>Applica patch · Pokémon Platinum Reforged</title>
@@ -55,6 +55,35 @@ button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}b
 #status.success{color:#39c98a;border-color:#28634e}
 .rom-memory{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:720px){.rom-memory .row{width:100%}}
+
+/* Tema originale del gioco + rifiniture responsive del layout */
+:root{--panel:#211414;--panel2:#170e0e;--line:#522e2d;--accent:#e05b55;--accent-bg:#351b1a}
+body{background:radial-gradient(ellipse at 75% -15%,#4a1d1b 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#29131b 0,transparent 45%),var(--bg)}
+.brand-mark{background:linear-gradient(145deg,#211414,#170e0e);color:#e05b55;border-color:#522e2d}
+.hub-links a:hover{border-color:#e05b55;color:#fff}
+.eyebrow,.top a,.manual-patch a{color:#e05b55}
+.hero-art{border-color:#522e2d;background:linear-gradient(145deg,#211414,#170e0e)}
+.card{background:linear-gradient(145deg,#211414,#170e0e);border-color:#522e2d}
+.filebox{border-color:#814341;background:#170e0e}
+.choice{background:#170e0e;border-color:#522e2d}
+.choice:hover{border-color:#e05b55}
+.choice:has(input:checked){border-color:#e05b55;background:linear-gradient(145deg,#351b1a,#170e0e);box-shadow:0 0 0 1px #e05b5522}
+.choice input{accent-color:#e05b55}
+button{background:linear-gradient(100deg,#e05b55,#b93f48);color:#180b0b}
+button.secondary{background:#170e0e;color:var(--text);border-color:#522e2d}
+.tag{background:#351b1a;color:#f2aaa5}
+.status{border-color:#522e2d;background:#170e0e}
+.progress-track{background:#522e2d}
+.progress-bar{background:linear-gradient(90deg,#e05b55,#b93f48)}
+.manual-patch a{color:#e05b55}
+.rom-memory{align-items:stretch}
+.rom-memory>.status{min-width:220px}
+.rom-memory>.row{display:flex;flex:0 1 auto;gap:8px;align-items:center}
+.rom-memory>.row button{flex:0 1 auto;white-space:normal}
+.section-steps p{margin:12px 0;padding:13px 15px;border:1px solid #522e2d;border-radius:12px;background:#170e0e}
+.section-steps .sub{display:inline-block;margin:4px 0 0;line-height:1.5}
+@media(max-width:720px){.rom-memory>.status{width:100%}.rom-memory>.row{width:100%;display:grid;grid-template-columns:1fr}.rom-memory>.row button{width:100%}.hubbar{gap:14px}.hub-links{gap:7px}.hub-links a{font-size:.82rem}}
+
 </style>
 </head>
 <body>
