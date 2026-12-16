@@ -278,7 +278,8 @@ self.onmessage = async event => {
     const progress = (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) });
     const format = event.data.format || 'bps';
     const output = format === 'xdelta' ? await applyXdelta(source, patch, progress, event.data.sourceCrc32, event.data.sourceName, event.data.targetCrc32) : applyBps(source, patch, progress, event.data.sourceCrc32, event.data.sourceName, event.data.targetCrc32);
-    self.postMessage({ type: 'done', buffer: output.buffer }, [output.buffer]);
+    const outputCrc32 = crc32(output).toString(16).padStart(8, '0').toUpperCase();
+    self.postMessage({ type: 'done', buffer: output.buffer, crc32: outputCrc32 }, [output.buffer]);
   } catch (error) {
     self.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.' });
   }
