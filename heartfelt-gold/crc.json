@@ -1,0 +1,11 @@
+{
+  "game": "Pokémon Heartfelt Gold",
+  "version": "1.0.15",
+  "original_rom_crc32": "C180A0E9",
+  "outputs": {
+    "english": null,
+    "italian": null,
+    "all_in_one": null
+  },
+  "note": "Inserire i CRC32 verificati delle ROM risultanti."
+}
