@@ -216,11 +216,15 @@ $('applyBtn').onclick=async()=>{
    const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
    const result=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
    buffer=result.buffer;
-   if(stages[i].ext==='bps'){
-    const label=stages[i]===PATCHES.ita?'CRC32 ROM italiana':'CRC32 ROM ALL IN ONE';
-    generatedCrcs.push(label+': '+result.crc);
-    setStatus(stages[i].name+' applicata correttamente. '+label+': '+result.crc+'\nProseguo con il passaggio successivo…','good');
+   const expectedCrcs={eng:'EDD59D15',ita:'4E855293',def:'AA56F563'};
+   const stageKey=stages[i]===PATCHES.eng?'eng':stages[i]===PATCHES.ita?'ita':'def';
+   const labels={eng:'CRC32 ROM inglese',ita:'CRC32 ROM italiana',def:'CRC32 ROM ALL IN ONE'};
+   const label=labels[stageKey];
+   generatedCrcs.push(label+': '+result.crc);
+   if(stageKey==='eng'&&result.crc!==expectedCrcs.eng){
+    throw new Error('Controllo CRC32 della ROM inglese non superato. Atteso: '+expectedCrcs.eng+' · Ottenuto: '+result.crc+'. Verifica la ROM originale e la patch.');
    }
+   setStatus(stages[i].name+' applicata correttamente. '+label+': '+result.crc+'\nProseguo con il passaggio successivo…','good');
   }
   const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 ALL IN ONE';
   const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
