@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b10">
-<meta name="description" content="Guida per applicare manualmente le patch di Pokémon Boundless Black 2 su iPhone e iPad con Phosphor Emulator.">
+<meta name="description" content="Guida per applicare le patch di Pokémon Boundless Black 2 su iPhone e iPad con Phosphor Emulator.">
 <link rel="icon" type="image/png" href="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216">
 <link rel="apple-touch-icon" href="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216">
 <title>iPhone e iPad · Boundless Black 2</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#080b10;--panel:#111820;--panel2:#17232e;--line:#263b4a;--text:#f1f8fc;--muted:#a9bac5;--accent:#00d9ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:0;color:var(--text);background:radial-gradient(ellipse at 75% -15%,#12354b 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#101d2a 0,transparent 45%),var(--bg);line-height:1.65}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 75% -15%,#12354b 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#101d2a 0,transparent 45%),var(--bg);line-height:1.65}
 main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:26px 0 34px}
 .hubbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:800;text-decoration:none}.brand img{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.hub-links{display:flex;flex-wrap:wrap;gap:8px}.hub-links a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.86rem;text-decoration:none}.hub-links a:hover{color:#fff;border-color:var(--accent)}
 .hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#142431,#101820);box-shadow:0 18px 48px #0005}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;letter-spacing:-.05em;margin:10px 0 12px}.hero p{color:var(--muted);max-width:720px;margin:0;font-size:1.02rem}
 .card{margin:20px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 14px 35px #0003}
 h2{font-size:1.22rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}.muted{color:var(--muted)}p{margin:8px 0}.notice{padding:14px 16px;margin:14px 0;border:1px solid #31566a;border-radius:12px;background:#0c1821;color:#c5d8e2}.notice strong{color:var(--text)}
 .downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.download{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f;color:var(--text);text-decoration:none;transition:.18s}.download:hover{transform:translateY(-2px);border-color:var(--accent);background:#10232d}.download strong{font-size:.98rem}.download small{color:var(--muted);line-height:1.45}.download span{margin-top:auto;color:var(--accent);font-weight:800;font-size:.88rem}
-.steps{display:grid;gap:12px;margin-top:16px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f}.num{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#103344;color:var(--accent);font-weight:900}.step p{color:var(--muted);margin:5px 0 0}.step a{color:var(--accent);font-weight:700;text-decoration:none}.step a:hover{text-decoration:underline}
-ol,ul{padding-left:22px}li{margin:6px 0;color:var(--muted)}code{padding:2px 6px;border-radius:6px;background:#263b4a;color:#eafaff}
+.steps{display:grid;gap:12px;margin-top:16px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f}.num{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#103344;color:var(--accent);font-weight:900}.step p{color:var(--muted);margin:5px 0 0}
+ul{padding-left:22px}li{margin:6px 0;color:var(--muted)}code{padding:2px 6px;border-radius:6px;background:#263b4a;color:#eafaff}
 footer{text-align:center;color:#8396a3;font-size:.82rem;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 @media(max-width:720px){main{width:calc(100% - 24px);padding-top:16px}.hubbar{align-items:flex-start;flex-direction:column}.hero,.card{padding:19px}.downloads{grid-template-columns:1fr}.step{grid-template-columns:34px 1fr;gap:10px}.num{width:32px;height:32px}}
 </style>
@@ -33,37 +33,36 @@ footer{text-align:center;color:#8396a3;font-size:.82rem;margin-top:28px;padding-
 <header class="hero">
  <div class="eyebrow">Pokémon Boundless Black 2 · Guida iOS</div>
  <h1>iPhone e iPad</h1>
- <p>Applica manualmente le patch con Phosphor Emulator partendo da una ROM originale pulita. Il patcher automatico iOS è stato accantonato: qui trovi i file necessari e la procedura passo dopo passo.</p>
+ <p>Segui questi passaggi per applicare le patch con Phosphor Emulator, partendo da una ROM originale pulita.</p>
 </header>
 <section class="card">
  <h2>Prima di iniziare</h2>
  <ul>
-  <li>Una ROM originale pulita di Pokémon Nero 2 compatibile con Boundless Black 2. Conserva una copia di sicurezza dell'originale prima di applicare qualsiasi patch.</li>
-  <li>La patch inglese di Boundless Black 2 versione 1.1.0, disponibile sul sito di Magickappy.</li>
-  <li>La patch della traduzione italiana versione 1.1.0, scaricabile qui sotto.</li>
-  <li>La patch ALL IN ONE versione 1.1.0, facoltativa, scaricabile qui sotto.</li>
+  <li>Una ROM originale pulita e compatibile di Pokémon Nero 2.</li>
+  <li>Phosphor Emulator installato sul tuo iPhone o iPad.</li>
+  <li>Le patch di Boundless Black 2 versione 1.1.0, scaricabili qui sotto.</li>
  </ul>
- <div class="notice"><strong>Importante:</strong> parti sempre dalla ROM originale. Applica prima la patch inglese, poi la traduzione italiana e solo alla fine, se desideri, la patch ALL IN ONE. Non applicare le patch direttamente alla ROM originale una dopo l'altra senza rispettare quest'ordine.</div>
+ <div class="notice"><strong>Importante:</strong> applica le patch in questo ordine: prima inglese, poi traduzione italiana e infine, solo se la desideri, ALL IN ONE. Ogni patch va applicata alla ROM ottenuta dal passaggio precedente.</div>
 </section>
 <section class="card">
  <h2>Scarica le patch</h2>
- <p class="muted">Scarica i file sul dispositivo tramite i collegamenti qui sotto. Tutte le patch sono scaricabili direttamente dalla Patcher Hub.</p>
+ <p class="muted">I tre file sono disponibili direttamente sulla Patcher Hub.</p>
  <div class="downloads">
-  <a class="download" href="../boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta" download><strong>Patch inglese · v1.1.0</strong><small>Formato XDelta · ospitata sulla Patcher Hub</small><span>Scarica patch ↓</span></a>
-  <a class="download" href="https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps" download><strong>Traduzione italiana · v1.1.0</strong><small>Formato BPS · file della Patcher Hub</small><span>Scarica patch ↓</span></a>
-  <a class="download" href="https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/boundless-black-2/PATCH/ALL%20IN%20ONE/BB2_1.1.0_ALL_IN_ONE.bps" download><strong>ALL IN ONE · v1.1.0</strong><small>Formato BPS · facoltativa, da applicare dopo l'italiano</small><span>Scarica patch ↓</span></a>
+  <a class="download" href="../boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta" download><strong>Patch inglese · v1.1.0</strong><small>Formato XDelta</small><span>Scarica patch ↓</span></a>
+  <a class="download" href="https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps" download><strong>Traduzione italiana · v1.1.0</strong><small>Formato BPS</small><span>Scarica patch ↓</span></a>
+  <a class="download" href="https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/boundless-black-2/PATCH/ALL%20IN%20ONE/BB2_1.1.0_ALL_IN_ONE.bps" download><strong>ALL IN ONE · v1.1.0</strong><small>Formato BPS · facoltativa</small><span>Scarica patch ↓</span></a>
  </div>
 </section>
 <section class="card">
- <h2>Applicare le patch con Phosphor Emulator</h2>
+ <h2>Applica le patch con Phosphor Emulator</h2>
  <div class="steps">
-  <article class="step"><div class="num">1</div><div><h3>Scarica e apri Phosphor Emulator</h3><p>Scarica Phosphor Emulator dallo store e avvia l'applicazione.</p></div></article>
-  <article class="step"><div class="num">2</div><div><h3>Seleziona la ROM originale</h3><p>Premi su <strong>Add</strong>, seleziona <strong>Patch a Game</strong> e scegli la ROM originale di Pokémon Nero 2 compatibile con Boundless Black 2.</p></div></article>
-  <article class="step"><div class="num">3</div><div><h3>Applica la patch inglese di Boundless Black 2 versione 1.1.0</h3><p>Tornato nella schermata principale dell'app, tieni premuto sul riquadro della ROM. Nel menu seleziona <strong>Apply ROM Patch</strong>. Individua il file <code>.xdelta</code> inglese scaricato da Magickappy e premi <strong>Apply</strong>.</p></div></article>
-  <article class="step"><div class="num">4</div><div><h3>Applica la traduzione italiana versione 1.1.0</h3><p>Quando la procedura è terminata, tieni nuovamente premuto sul riquadro della ROM modificata e seleziona <strong>Apply ROM Patch</strong>. Scegli il file <code>.bps</code> della traduzione italiana e premi <strong>Apply</strong>. La ROM ottenuta sarà Boundless Black 2 versione 1.1.0 in italiano (CRC32: <code>4E855293</code>).</p></div></article>
-  <article class="step"><div class="num">5</div><div><h3>Applica un'eventuale patch aggiuntiva</h3><p>Se desideri applicare anche la patch ALL IN ONE, ripeti lo stesso procedimento scegliendo il relativo file <code>.bps</code>. La patch ALL IN ONE versione 1.1.0 va applicata solo dopo la traduzione italiana e genera la ROM completa (CRC32: <code>AA56F563</code>). Prima di procedere, verifica che Phosphor Emulator supporti il formato BPS; in caso contrario applica la patch dalla pagina ALL IN ONE del nostro sito.</p></div></article>
-  <article class="step"><div class="num">6</div><div><h3>Salva la ROM modificata</h3><p>Al termine, tieni premuto sul riquadro della ROM e scorri il menu fino alla voce <strong>Condividi</strong>. Premi su <strong>Condividi</strong> e successivamente seleziona <strong>Salva su File</strong>. Scegli la cartella in cui vuoi conservare la ROM.</p></div></article>
-  <article class="step"><div class="num">7</div><div><h3>Scegli dove giocare</h3><p>Hai terminato! Puoi giocare direttamente su Phosphor Emulator oppure trasferire la ROM su un altro emulatore compatibile, a tua scelta.</p></div></article>
+  <article class="step"><div class="num">1</div><div><h3>Apri Phosphor Emulator</h3><p>Avvia l'applicazione sul tuo iPhone o iPad.</p></div></article>
+  <article class="step"><div class="num">2</div><div><h3>Seleziona la ROM originale</h3><p>Premi <strong>Add</strong>, scegli <strong>Patch a Game</strong> e seleziona la ROM originale pulita di Pokémon Nero 2.</p></div></article>
+  <article class="step"><div class="num">3</div><div><h3>Applica la patch inglese</h3><p>Tieni premuto sul gioco, seleziona <strong>Apply ROM Patch</strong>, scegli il file <code>.xdelta</code> inglese e premi <strong>Apply</strong>.</p></div></article>
+  <article class="step"><div class="num">4</div><div><h3>Applica la traduzione italiana</h3><p>Sulla ROM appena ottenuta, ripeti <strong>Apply ROM Patch</strong>, seleziona il file <code>.bps</code> italiano e premi <strong>Apply</strong>.</p></div></article>
+  <article class="step"><div class="num">5</div><div><h3>Applica ALL IN ONE (facoltativo)</h3><p>Se vuoi anche questa versione, ripeti <strong>Apply ROM Patch</strong> sulla ROM italiana, seleziona il file <code>.bps</code> ALL IN ONE e premi <strong>Apply</strong>. Questo passaggio è opzionale. Phosphor deve supportare il formato BPS.</p></div></article>
+  <article class="step"><div class="num">6</div><div><h3>Salva la ROM modificata</h3><p>Apri il menu del gioco, scegli <strong>Condividi</strong> e poi <strong>Salva su File</strong>. Seleziona la cartella in cui vuoi conservare il gioco.</p></div></article>
+  <article class="step"><div class="num">7</div><div><h3>Avvia il gioco</h3><p>Hai terminato! Puoi giocare su Phosphor Emulator oppure trasferire la ROM su un altro emulatore compatibile.</p></div></article>
  </div>
 </section>
 <footer><strong>Boundless Black 2</strong> è un hack di Magickappy. Traduzione italiana a cura di Farivii.<br>Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Progetto fan-made non ufficiale.</footer>
