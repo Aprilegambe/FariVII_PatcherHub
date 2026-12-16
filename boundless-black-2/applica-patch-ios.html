@@ -162,13 +162,17 @@ function makeWorker(){
    const out=RomPatcher.applyPatch(rom,patch,{requireValidation:false,outputSuffix:false});
    const view=out._u8array;
    // Calcola il CRC32 della ROM risultante: per ITA e ALL IN ONE non serve più inserirlo a mano.
-   let crc=0xFFFFFFFF;
-   for(let i=0;i<view.length;i++){
-    crc^=view[i];
-    for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0);
+   const tables=Array.from({length:8},()=>new Uint32Array(256));
+   for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0);tables[0][n]=c>>>0;}
+   for(let k=1;k<8;k++)for(let n=0;n<256;n++){const c=tables[k-1][n];tables[k][n]=((c>>>8)^tables[0][c&255])>>>0;}
+   let crc=0xFFFFFFFF,i=0;
+   for(;i+8<=view.length;i+=8){
+    crc^=(view[i]|(view[i+1]<<8)|(view[i+2]<<16)|(view[i+3]<<24));
+    crc=(tables[7][crc&255]^tables[6][(crc>>>8)&255]^tables[5][(crc>>>16)&255]^tables[4][crc>>>24]^tables[3][view[i+4]]^tables[2][view[i+5]]^tables[1][view[i+6]]^tables[0][view[i+7]])>>>0;
    }
+   for(;i<view.length;i++)crc=(crc>>>8)^tables[0][(crc^view[i])&255];
    crc=((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0').toUpperCase();
-   const result=view.buffer.slice(view.byteOffset,view.byteOffset+view.byteLength);
+   const result=(view.byteOffset===0&&view.byteLength===view.buffer.byteLength)?view.buffer:view.buffer.slice(view.byteOffset,view.byteOffset+view.byteLength);
    self.postMessage({type:'done',index:d.index,buffer:result,crc},[result]);
   }catch(err){self.postMessage({type:'error',message:err&&err.message?err.message:String(err)})}
  };
@@ -188,22 +192,8 @@ async function downloadPatch(info,index,total){
    setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+target.label+'…');
    const response=await fetch(target.url,{cache:'no-store'});
    if(!response.ok)throw new Error('HTTP '+response.status);
-   let buffer;
-   if(!response.body)buffer=await response.arrayBuffer();
-   else{
-    const reader=response.body.getReader(),chunks=[];let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
-    while(true){
-     const part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;
-     const now=performance.now();
-     if(now-lastPaint>250||!lastPaint){
-      const mb=(loaded/1048576).toFixed(1),rawLength=Number(response.headers.get('content-length'))||0,totalText=rawLength?(rawLength/1048576).toFixed(1):'?';
-      const speed=((loaded-lastBytes)/1048576/Math.max((now-lastTime)/1000,.001)).toFixed(1);
-      setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+mb+' / '+totalText+' MB · '+speed+' MB/s · '+target.label);
-      lastPaint=now;lastTime=now;lastBytes=loaded;
-     }
-    }
-    const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}buffer=joined.buffer;
-   }
+   setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+target.label+'…');
+   const buffer=await response.arrayBuffer();
    if(buffer.byteLength<1000)throw new Error('File patch incompleto: ricevuti '+buffer.byteLength+' byte.');
    return buffer;
   }catch(err){lastError=err;if(source<urls.length-1)setStatus(target.label+' non disponibile ('+err.message+'). Provo il server successivo…');}
