@@ -1,11 +1,12 @@
 {
   "game": "Pokémon Platinum Reforged",
-  "version": "0.7.3",
+  "current_version": "0.7.3",
   "original_rom_crc32": "69D628E8",
   "outputs": {
     "english": null,
     "italian": null,
     "all_in_one": null
   },
-  "note": "Inserire i CRC32 verificati delle ROM risultanti."
+  "history": [],
+  "note": "Al momento è disponibile soltanto il CRC32 della ROM originale. I CRC delle ROM risultanti dalle patch non sono ancora stati comunicati o verificati."
 }
