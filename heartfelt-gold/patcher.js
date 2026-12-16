@@ -21,6 +21,43 @@ const stages=[
  {name:'Heartfelt Gold ITA',path:'PATCH/ITALIANO/HFG_1.0.15_ITA.xdelta',format:'xdelta',size:13791835,sourceName:'Heartfelt Gold 1.0.15 già patchato'}
 ];
 const status=(m,t='')=>{$('status').textContent=m;$('status').className='status'+(t?' '+t:'');};
+
+async function unwrapRomFile(file){
+ if(!/\.zip$/i.test(file.name))return file;
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);
+ const min=Math.max(0,bytes.length-65557);let eocd=-1;
+ for(let p=bytes.length-22;p>=min;p--){if(view.getUint32(p,true)===0x06054b50){eocd=p;break;}}
+ if(eocd<0)throw Error('Archivio ZIP non valido o danneggiato.');
+ const count=view.getUint16(eocd+10,true),centralOffset=view.getUint32(eocd+16,true);
+ let p=centralOffset,entries=[];
+ for(let i=0;i<count;i++){
+  if(p+46>bytes.length||view.getUint32(p,true)!==0x02014b50)throw Error('Indice ZIP non valido.');
+  const flags=view.getUint16(p+8,true),method=view.getUint16(p+10,true),compressed=view.getUint32(p+20,true),uncompressed=view.getUint32(p+24,true);
+  const nameLen=view.getUint16(p+28,true),extraLen=view.getUint16(p+30,true),commentLen=view.getUint16(p+32,true),localOffset=view.getUint32(p+42,true);
+  const name=new TextDecoder().decode(bytes.slice(p+46,p+46+nameLen));
+  if(/\.nds$/i.test(name)&&!name.endsWith('/'))entries.push({name,flags,method,compressed,uncompressed,localOffset});
+  p+=46+nameLen+extraLen+commentLen;
+ }
+ if(!entries.length)throw Error('Nello ZIP non è stato trovato nessun file .nds.');
+ if(entries.length>1)throw Error('Lo ZIP contiene più file .nds. Crea un archivio con una sola ROM.');
+ const entry=entries[0];
+ if(entry.flags&1)throw Error('Lo ZIP è protetto da password: carica un archivio non protetto.');
+ if(entry.uncompressed>512*1024*1024)throw Error('La ROM estratta supera il limite di 512 MiB.');
+ const o=entry.localOffset;
+ if(view.getUint32(o,true)!==0x04034b50)throw Error('File ZIP interno non valido.');
+ const start=o+30+view.getUint16(o+26,true)+view.getUint16(o+28,true),end=start+entry.compressed;
+ if(end>bytes.length)throw Error('Dati della ROM incompleti nello ZIP.');
+ let output;
+ if(entry.method===0)output=bytes.slice(start,end);
+ else if(entry.method===8){
+  if(typeof DecompressionStream==='undefined')throw Error('Questo browser non supporta l’estrazione ZIP. Estrai la ROM manualmente e carica il file .nds.');
+  const stream=new Blob([bytes.slice(start,end)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  output=new Uint8Array(await new Response(stream).arrayBuffer());
+ }else throw Error('Metodo di compressione ZIP non supportato.');
+ if(output.length!==entry.uncompressed)throw Error('Estrazione ZIP incompleta: dimensione della ROM non valida.');
+ return new File([output],entry.name.split('/').pop(),{type:'application/octet-stream'});
+}
+
 const EXPECTED_ROM_CRC='c180a0e9';
 let validationToken=0;
 const CRC32_TABLE=(()=>{const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);table[n]=c>>>0;}return table;})();
@@ -44,6 +81,8 @@ async function choose(f){
  if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=null;
  updateButtonLabel();
  if(!f){setRomStatus('In attesa della ROM originale compatibile.');status('Carica una ROM originale per iniziare.');return;}
+ try{f=await unwrapRomFile(f);if(token!==validationToken)return;}catch(error){input.value='';$('selected').textContent='';selected=null;updateMemoryUI();setRomStatus(error.message,'bad');status(error.message,'error');return;}
+ $('selected').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MiB';
  if(f.size>512*1024*1024){input.value='';$('selected').textContent='';updateMemoryUI();setRomStatus('ROM rifiutata: il file supera il limite di 512 MiB.','bad');status('ROM rifiutata: il file supera il limite di 512 MiB.','error');return;}
  setRomStatus('Controllo della ROM originale… Attendi il completamento del CRC32.');status('Controllo della ROM originale… Attendi il completamento del CRC32.');
  try{
