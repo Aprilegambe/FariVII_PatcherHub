@@ -29,7 +29,38 @@ openRomDB().then(async opened=>{db=opened;const saved=await readSavedRom();if(sa
 ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag');}));
 ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag');}));
 drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
-async function getPatch(path,stage,index,total){const r=await fetch(new URL(path,document.baseURI),{cache:'no-store'});if(!r.ok)throw Error('Download patch non riuscito ('+r.status+'): '+path);const length=Number(r.headers.get('content-length'))||0;if(!r.body){const b=await r.arrayBuffer();if(b.byteLength<1000)throw Error('File patch incompleto: '+path);status('Download '+index+'/'+total+': '+stage.name+' · '+(b.byteLength/1048576).toFixed(1)+' MB');return b;}const reader=r.body.getReader(),chunks=[];let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;while(true){const part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;const now=performance.now();if(now-lastPaint>250||!lastPaint){const speed=((loaded-lastBytes)/1048576/Math.max((now-lastTime)/1000,.001)).toFixed(1);const current=(loaded/1048576).toFixed(1),totalMb=length?(length/1048576).toFixed(1):'?';status('Download '+index+'/'+total+': '+stage.name+' · '+current+' / '+totalMb+' MB · '+speed+' MB/s');if(length)progress('Download '+stage.name+'…',Math.min(49,Math.floor(loaded/length*49)));lastPaint=now;lastTime=now;lastBytes=loaded;}}if(length&&loaded<length)throw Error('Download incompleto: ricevuti '+loaded+' byte su '+length+'.');const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}if(joined.byteLength<1000)throw Error('File patch incompleto: '+path);return joined.buffer;}
+async function getPatch(path,stage,index,total){
+ const root=new URL('../',document.baseURI).href,relativePath='platinum-reforged/'+path.split('/').map(encodeURIComponent).join('/');
+ const targets=[{url:root+relativePath,label:'GitHub Pages'},{url:'https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/'+relativePath,label:'GitHub Raw'},{url:'https://cdn.jsdelivr.net/gh/Aprilegambe/FariVII_PatcherHub@main/'+relativePath,label:'jsDelivr CDN'}];
+ let lastError;
+ for(let source=0;source<targets.length;source++){
+  const target=targets[source];
+  try{
+   status('Download '+index+'/'+total+': '+stage.name+' · '+target.label+'…');
+   const response=await fetch(target.url,{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);
+   let buffer;
+   if(!response.body)buffer=await response.arrayBuffer();
+   else{
+    const reader=response.body.getReader(),chunks=[];let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
+    while(true){
+     const part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;
+     const now=performance.now();
+     if(now-lastPaint>250||!lastPaint){
+      const speed=((loaded-lastBytes)/1048576/Math.max((now-lastTime)/1000,.001)).toFixed(1),current=(loaded/1048576).toFixed(1),length=Number(response.headers.get('content-length'))||0,totalMb=length?(length/1048576).toFixed(1):'?';
+      status('Download '+index+'/'+total+': '+stage.name+' · '+current+' / '+totalMb+' MB · '+speed+' MB/s · '+target.label);
+      if(length)progress('Download '+stage.name+'…',Math.min(49,Math.floor(loaded/length*49)));
+      lastPaint=now;lastTime=now;lastBytes=loaded;
+     }
+    }
+    const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}buffer=joined.buffer;
+   }
+   if(buffer.byteLength<1000)throw Error('File patch incompleto: ricevuti '+buffer.byteLength+' byte.');
+   return buffer;
+  }catch(err){lastError=err;if(source<targets.length-1)status(target.label+' non disponibile ('+err.message+'). Provo il server successivo…');}
+ }
+ throw Error('Download non riuscito da GitHub Pages, GitHub Raw e jsDelivr: '+(lastError?.message||'errore sconosciuto'));
+}
+
 function apply(buffer,patch,stage,index){return new Promise((resolve,reject)=>{worker.onmessage=e=>{const d=e.data;if(d.type==='progress')progress(stage.name+' · '+d.text,Math.min(96,Math.round(index*50+d.percent*.48)));else if(d.type==='done')resolve({buffer:d.buffer,crc32:d.crc32});else if(d.type==='error')reject(Error(d.message));};worker.onerror=e=>reject(Error(e.message||'Errore nel motore di patch.'));worker.postMessage({source:buffer,patch,format:stage.format,sourceCrc32:stage.sourceCrc,sourceName:stage.sourceName},[buffer,patch]);});}
 button.addEventListener('click',async()=>{if(running||!selected)return;running=true;button.disabled=true;button.textContent='Applicazione in corso…';$('progressWrap').style.display='block';worker=new Worker(workerUrl);
 try{let buffer=await selected.arrayBuffer();const selectedStages=chosenLanguage()==='eng'?stages.slice(0,1):stages;const crcResults=[];for(let i=0;i<selectedStages.length;i++){progress('Download '+selectedStages[i].name+'…',i*50+2);const patch=await getPatch(selectedStages[i].path,selectedStages[i],i+1,selectedStages.length);const result=await apply(buffer,patch,selectedStages[i],i);buffer=result.buffer;crcResults.push(selectedStages[i].name+' · CRC32: '+result.crc32);}resultUrl=URL.createObjectURL(new Blob([buffer],{type:'application/octet-stream'}));completed=true;const downloadLink=document.createElement('a');downloadLink.href=resultUrl;downloadLink.download='Platinum-Reforged-'+(chosenLanguage()==='eng'?'ENG':'ITA')+'.nds';document.body.append(downloadLink);downloadLink.click();downloadLink.remove();progress('Operazione completata.',100);status('Completato! Il download di Platinum Reforged è stato avviato automaticamente.'+'\n\n'+crcResults.join('\n'),'success');button.textContent='Download avviato';button.disabled=true;}
