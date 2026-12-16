@@ -13,7 +13,8 @@ function openRomDB(){return new Promise((resolve,reject)=>{const req=indexedDB.o
 function readSavedRom(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(ROM_KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
 function writeSavedRom(value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 function deleteSavedRom(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
-function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM verificata':'Nessuna ROM';$('romStatus').textContent=selected?(selected._fromStorage?'ROM verificata e recuperata da questo dispositivo.':'ROM verificata. Puoi salvarla su questo dispositivo per ritrovarla la prossima volta.'):'La ROM rimane sul dispositivo: non viene caricata su GitHub.';save.disabled=!selected||!db||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!selected||!db;}
+function setRomStatus(message,kind=''){const el=$('romStatus');el.textContent=message;el.className='status'+(kind?' '+kind:'');}
+function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM verificata':'Nessuna ROM';if(!selected)setRomStatus('La ROM rimane sul dispositivo: non viene caricata su GitHub.');save.disabled=!selected||!db||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!selected||!db;}
 const workerUrl=new URL('./patch-worker.js?v=20261216-crc1',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
 const stages=[
  {name:'Platinum Reforged ENG',path:'PATCH/INGLESE/platino_reforged_7.3eng.xdelta',format:'xdelta',sourceCrc:'',sourceName:'ROM originale Pokémon Platino compatibile'},
@@ -42,9 +43,9 @@ async function choose(f){
  $('progressWrap').style.display='none';
  if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=null;
  updateButtonLabel();
- if(!f){status('Seleziona la ROM originale compatibile di Platinum Reforged.');return;}
- if(f.size>512*1024*1024){input.value='';$('selected').textContent='';updateMemoryUI();status('Il file supera il limite di 512 MiB.','error');return;}
- status('Controllo della ROM originale… Attendi il completamento del CRC32.');
+ if(!f){setRomStatus('In attesa della ROM originale compatibile.');status('Carica una ROM originale per iniziare.');return;}
+ if(f.size>512*1024*1024){input.value='';$('selected').textContent='';updateMemoryUI();setRomStatus('ROM rifiutata: il file supera il limite di 512 MiB.','bad');status('ROM rifiutata: il file supera il limite di 512 MiB.','error');return;}
+ setRomStatus('Controllo della ROM originale… Attendi il completamento del CRC32.');status('Controllo della ROM originale… Attendi il completamento del CRC32.');
  try{
   const actual=await calculateFileCrc32(f);
   if(token!==validationToken)return;
@@ -52,12 +53,12 @@ async function choose(f){
    if(f._fromStorage&&db)await deleteSavedRom();
    if(token!==validationToken)return;
    input.value='';$('selected').textContent='';selected=null;updateMemoryUI();
-   status('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase()+'\n\nSeleziona la ROM originale corretta.','error');
+   setRomStatus('ROM rifiutata: CRC32 non corrispondente.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'bad');status('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'error');
    return;
   }
   selected=f;updateMemoryUI();updateButtonLabel();button.disabled=false;
-  status('ROM originale verificata correttamente. CRC32: '+actual.toUpperCase()+'. Puoi procedere.','success');
- }catch(error){if(token!==validationToken)return;input.value='';selected=null;updateMemoryUI();status('Impossibile verificare la ROM: '+error.message,'error');}
+  setRomStatus('ROM originale verificata. CRC32: '+actual.toUpperCase(),'good');status('ROM originale verificata correttamente. Puoi procedere.','success');
+ }catch(error){if(token!==validationToken)return;input.value='';selected=null;updateMemoryUI();setRomStatus('Errore durante la verifica: '+error.message,'bad');status('Impossibile verificare la ROM: '+error.message,'error');}
 }
 input.addEventListener('change',()=>choose(input.files[0]));
 $('saveRomBtn').addEventListener('click',async()=>{if(!selected||!db)return;try{await writeSavedRom({name:selected.name,blob:selected});selected._fromStorage=true;updateMemoryUI();status('ROM salvata correttamente in questo browser.','success');}catch(e){status('Impossibile salvare la ROM: '+e.message,'error');}});
