@@ -17,3 +17,8 @@
   font-size: .95rem !important;
   content: none !important;
 }
+
+
+/* Rifiniture accessibili e interazioni coerenti */
+a:focus-visible{outline:3px solid var(--electric);outline-offset:4px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
