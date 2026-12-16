@@ -1,0 +1,11 @@
+{
+  "game": "Pokémon Boundless Black 2",
+  "version": "1.1.0",
+  "original_rom_crc32": "D4427FD1",
+  "outputs": {
+    "english": "EDD59D15",
+    "italian": "C6BFCC99",
+    "all_in_one": "51B31FB2"
+  },
+  "note": "CRC32 di riferimento. Aggiornare questi valori solo dopo verifica della ROM risultante."
+}
