@@ -83,7 +83,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
  <p class="sub">Caricala una sola volta: verrà conservata in questo browser e su questo dispositivo.</p>
- <div class="filebox"><input id="romFile" type="file" accept=".nds,.bin,.gba,.zip"><div id="romName" class="filename">Nessuna ROM salvata</div></div>
+ <div class="filebox"><input id="romFile" type="file" accept=".nds,.zip"><div id="romName" class="filename">Nessuna ROM salvata</div></div>
  <div class="row"><button id="saveBtn" class="secondary" type="button" disabled>Salva ROM su questo dispositivo</button><button id="removeBtn" class="danger" type="button">Elimina ROM salvata</button></div>
  <div id="romStatus" class="status">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
 </section>
@@ -117,6 +117,43 @@ function dbGet(){return new Promise((resolve,reject)=>{const r=db.transaction(ST
 function dbPut(v){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
 function dbDelete(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
 function setStatus(msg,kind=''){ $('status').textContent=msg;$('status').className='status '+kind}
+
+async function unwrapRomFile(file){
+ if(!/\.zip$/i.test(file.name))return file;
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);
+ const min=Math.max(0,bytes.length-65557);let eocd=-1;
+ for(let p=bytes.length-22;p>=min;p--){if(view.getUint32(p,true)===0x06054b50){eocd=p;break;}}
+ if(eocd<0)throw Error('Archivio ZIP non valido o danneggiato.');
+ const count=view.getUint16(eocd+10,true),centralOffset=view.getUint32(eocd+16,true);
+ let p=centralOffset,entries=[];
+ for(let i=0;i<count;i++){
+  if(p+46>bytes.length||view.getUint32(p,true)!==0x02014b50)throw Error('Indice ZIP non valido.');
+  const flags=view.getUint16(p+8,true),method=view.getUint16(p+10,true),compressed=view.getUint32(p+20,true),uncompressed=view.getUint32(p+24,true);
+  const nameLen=view.getUint16(p+28,true),extraLen=view.getUint16(p+30,true),commentLen=view.getUint16(p+32,true),localOffset=view.getUint32(p+42,true);
+  const name=new TextDecoder().decode(bytes.slice(p+46,p+46+nameLen));
+  if(/\.nds$/i.test(name)&&!name.endsWith('/'))entries.push({name,flags,method,compressed,uncompressed,localOffset});
+  p+=46+nameLen+extraLen+commentLen;
+ }
+ if(!entries.length)throw Error('Nello ZIP non è stato trovato nessun file .nds.');
+ if(entries.length>1)throw Error('Lo ZIP contiene più file .nds. Crea un archivio con una sola ROM.');
+ const entry=entries[0];
+ if(entry.flags&1)throw Error('Lo ZIP è protetto da password: carica un archivio non protetto.');
+ if(entry.uncompressed>512*1024*1024)throw Error('La ROM estratta supera il limite di 512 MiB.');
+ const o=entry.localOffset;
+ if(view.getUint32(o,true)!==0x04034b50)throw Error('File ZIP interno non valido.');
+ const start=o+30+view.getUint16(o+26,true)+view.getUint16(o+28,true),end=start+entry.compressed;
+ if(end>bytes.length)throw Error('Dati della ROM incompleti nello ZIP.');
+ let output;
+ if(entry.method===0)output=bytes.slice(start,end);
+ else if(entry.method===8){
+  if(typeof DecompressionStream==='undefined')throw Error('Questo browser non supporta l’estrazione ZIP. Estrai la ROM manualmente e carica il file .nds.');
+  const stream=new Blob([bytes.slice(start,end)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  output=new Uint8Array(await new Response(stream).arrayBuffer());
+ }else throw Error('Metodo di compressione ZIP non supportato.');
+ if(output.length!==entry.uncompressed)throw Error('Estrazione ZIP incompleta: dimensione della ROM non valida.');
+ return new File([output],entry.name.split('/').pop(),{type:'application/octet-stream'});
+}
+
 const EXPECTED_ROM_CRC='d4427fd1';
 let validationToken=0;
 const CRC32_TABLES=(()=>{
@@ -141,7 +178,7 @@ async function calculateFileCrc32(file){
  return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
 }
 function setRomUI(){const has=!!savedRom;$('savedTag').textContent=has?'ROM verificata':'Nessuna ROM';$('savedTag').style.color=has?'#39c98a':'';$('romName').textContent=has?savedRom.name+' · '+(savedRom.blob.size/1048576).toFixed(1)+' MB':'Nessuna ROM salvata';$('applyBtn').disabled=!has;$('removeBtn').disabled=!has;$('saveBtn').disabled=!has||!!savedRom._fromStorage}
-$('romFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const token=++validationToken;savedRom=null;setRomUI();$('saveBtn').disabled=true;$('romName').textContent=f.name+' · verifica in corso…';$('romStatus').textContent='Controllo della ROM originale…';setStatus('Controllo della ROM originale… Attendi il completamento del CRC32.');try{const actual=await calculateFileCrc32(f);if(token!==validationToken)return;if(actual!==EXPECTED_ROM_CRC){$('romFile').value='';setRomUI();$('romStatus').textContent='ROM rifiutata: CRC32 non corrispondente.';$('romStatus').className='status bad';setStatus('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'bad');return;}savedRom={name:f.name,blob:f};setRomUI();$('saveBtn').disabled=false;$('romStatus').textContent='ROM originale verificata. CRC32: '+actual.toUpperCase();$('romStatus').className='status good';setStatus('ROM originale verificata correttamente. Puoi procedere.','good');}catch(error){if(token!==validationToken)return;$('romFile').value='';savedRom=null;setRomUI();$('romStatus').textContent='Errore durante la verifica: '+error.message;setStatus('Impossibile verificare la ROM: '+error.message,'bad');}});
+$('romFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;const token=++validationToken;savedRom=null;setRomUI();$('saveBtn').disabled=true;$('romName').textContent=f.name+' · verifica in corso…';$('romStatus').textContent='Controllo della ROM originale…';setStatus('Controllo della ROM originale… Attendi il completamento del CRC32.');try{f=await unwrapRomFile(f);if(token!==validationToken)return;const actual=await calculateFileCrc32(f);if(token!==validationToken)return;if(actual!==EXPECTED_ROM_CRC){$('romFile').value='';setRomUI();$('romStatus').textContent='ROM rifiutata: CRC32 non corrispondente.';$('romStatus').className='status bad';setStatus('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'bad');return;}savedRom={name:f.name,blob:f};setRomUI();$('saveBtn').disabled=false;$('romStatus').textContent='ROM originale verificata. CRC32: '+actual.toUpperCase();$('romStatus').className='status good';setStatus('ROM originale verificata correttamente. Puoi procedere.','good');}catch(error){if(token!==validationToken)return;$('romFile').value='';savedRom=null;setRomUI();$('romStatus').textContent='Errore durante la verifica: '+error.message;setStatus('Impossibile verificare la ROM: '+error.message,'bad');}});
 $('saveBtn').onclick=async()=>{if(!savedRom)return;try{await dbPut({name:savedRom.name,blob:savedRom.blob});savedRom._fromStorage=true;setRomUI();$('romStatus').textContent='ROM verificata e salvata correttamente in questo browser.';$('saveBtn').disabled=true}catch(e){$('romStatus').textContent='Impossibile salvare la ROM: '+e.message}};
 $('removeBtn').onclick=async()=>{await dbDelete();savedRom=null;$('romFile').value='';$('saveBtn').disabled=true;setRomUI();$('romStatus').textContent='ROM rimossa dalla memoria locale.';setStatus('Carica una ROM originale per iniziare.')};
 const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@4f17297cd1dc0835a0b0747497fa15f5f63f1623/rom-patcher-js/';
