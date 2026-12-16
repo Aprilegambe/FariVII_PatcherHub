@@ -21,7 +21,12 @@
     .notice{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:20px 0;padding:18px 20px;background:linear-gradient(110deg,var(--accent-bg),#24170e 72%)}.notice b{color:var(--accent)}.notice p{margin:5px 0 0;color:#d0dde5}.site-footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.site-footer p{margin:8px 0}.site-footer strong{color:var(--text)}.credits{padding:0 20px 18px;text-align:center;color:#71818d;font-size:.75rem}
     @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:720px){.wrap{width:min(100% - 24px,560px);padding-top:18px}.top{margin-bottom:15px}.hero{grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(42px,12vw,62px)}.art{max-height:300px}.grid{grid-template-columns:1fr}.notice{align-items:flex-start;flex-direction:column}.brand{font-size:.9rem}}
-  </style>
+  
+    /* Rifiniture accessibili e interazioni coerenti */
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
 </head>
 <body>
   <main class="wrap">
