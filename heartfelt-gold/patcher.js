@@ -20,12 +20,44 @@ const stages=[
  {name:'Heartfelt Gold ITA',path:'PATCH/ITALIANO/HFG_1.0.15_ITA.xdelta',format:'xdelta',sourceCrc:'484e134e',sourceName:'Heartfelt Gold 1.0.15 già patchato'}
 ];
 const status=(m,t='')=>{$('status').textContent=m;$('status').className='status'+(t?' '+t:'');};
+const EXPECTED_ROM_CRC='c180a0e9';
+let validationToken=0;
+const CRC32_TABLE=(()=>{const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);table[n]=c>>>0;}return table;})();
+async function calculateFileCrc32(file){
+ const bytes=new Uint8Array(await file.arrayBuffer());let crc=0xffffffff;
+ for(let i=0;i<bytes.length;i++){crc=(crc>>>8)^CRC32_TABLE[(crc^bytes[i])&255];if((i&0xffffff)===0xffffff)await new Promise(resolve=>setTimeout(resolve,0));}
+ return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
+}
 const progress=(m,p)=>{$('progressText').textContent=m;$('progressPercent').textContent=p+'%';$('progressBar').style.width=p+'%';};
-function choose(f){if(running)return;selected=f||null;completed=false;updateMemoryUI();$('selected').textContent=selected?selected.name+' · '+(selected.size/1048576).toFixed(1)+' MiB':'';updateButtonLabel();button.disabled=!selected||selected.size>512*1024*1024;$('progressWrap').style.display='none';status(selected&&selected.size>512*1024*1024?'Il file supera il limite di 512 MiB.':'Seleziona la ROM originale compatibile di Pokémon HeartGold (USA).');if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=null;}
+async function choose(f){
+ if(running)return;
+ const token=++validationToken;
+ selected=null;completed=false;button.disabled=true;updateMemoryUI();
+ $('selected').textContent=f?f.name+' · '+(f.size/1048576).toFixed(1)+' MiB':'';
+ $('progressWrap').style.display='none';
+ if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=null;
+ updateButtonLabel();
+ if(!f){status('Seleziona la ROM originale compatibile di Heartfelt Gold.');return;}
+ if(f.size>512*1024*1024){input.value='';$('selected').textContent='';updateMemoryUI();status('Il file supera il limite di 512 MiB.','error');return;}
+ status('Controllo della ROM originale… Attendi il completamento del CRC32.');
+ try{
+  const actual=await calculateFileCrc32(f);
+  if(token!==validationToken)return;
+  if(actual!==EXPECTED_ROM_CRC){
+   if(f._fromStorage&&db)await deleteSavedRom();
+   if(token!==validationToken)return;
+   input.value='';$('selected').textContent='';selected=null;updateMemoryUI();
+   status('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase()+'\n\nSeleziona la ROM originale corretta.','error');
+   return;
+  }
+  selected=f;updateMemoryUI();updateButtonLabel();button.disabled=false;
+  status('ROM originale verificata correttamente. CRC32: '+actual.toUpperCase()+'. Puoi procedere.','success');
+ }catch(error){if(token!==validationToken)return;input.value='';selected=null;updateMemoryUI();status('Impossibile verificare la ROM: '+error.message,'error');}
+}
 input.addEventListener('change',()=>choose(input.files[0]));
 $('saveRomBtn').addEventListener('click',async()=>{if(!selected||!db)return;try{await writeSavedRom({name:selected.name,blob:selected});selected._fromStorage=true;updateMemoryUI();status('ROM salvata correttamente in questo browser.','success');}catch(e){status('Impossibile salvare la ROM: '+e.message,'error');}});
 $('removeRomBtn').addEventListener('click',async()=>{try{await deleteSavedRom();selected=null;input.value='';choose(null);$('selected').textContent='';updateMemoryUI();status('ROM eliminata dalla memoria locale.');}catch(e){status('Impossibile eliminare la ROM: '+e.message,'error');}});
-openRomDB().then(async opened=>{db=opened;const saved=await readSavedRom();if(saved&&saved.blob){const restored=new File([saved.blob],saved.name||'ROM.nds',{type:'application/octet-stream'});restored._fromStorage=true;choose(restored);$('selected').textContent=restored.name+' · '+(restored.size/1048576).toFixed(1)+' MiB';updateMemoryUI();status('ROM recuperata dalla memoria locale. Puoi applicare la patch senza ricaricarla.','success');}else updateMemoryUI();}).catch(e=>{status('Memoria locale non disponibile: '+e.message,'error');});
+openRomDB().then(async opened=>{db=opened;const saved=await readSavedRom();if(saved&&saved.blob){const restored=new File([saved.blob],saved.name||'ROM.nds',{type:'application/octet-stream'});restored._fromStorage=true;await choose(restored);}else updateMemoryUI();}).catch(e=>{status('Memoria locale non disponibile: '+e.message,'error');});
 ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag');}));
 ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag');}));
 drop.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
