@@ -102,9 +102,9 @@ const BASE='https://aprilegambe.github.io/FariVII_PatcherHub/';
 const FALLBACK_BASE='https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/';
 const LAST_FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Aprilegambe/FariVII_PatcherHub@main/';
 const PATCHES={
- eng:{path:'boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta',name:'Boundless ENG',ext:'xdelta'},
- ita:{path:'boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps',name:'Boundless ITA',ext:'bps'},
- def:{path:'boundless-black-2/PATCH/ALL IN ONE/BB2_1.1.0_ALL_IN_ONE.bps',name:'Boundless ALL IN ONE',ext:'bps'}
+ eng:{path:'boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta',name:'Boundless ENG',ext:'xdelta',size:76218083},
+ ita:{path:'boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps',name:'Boundless ITA',ext:'bps',size:7839614},
+ def:{path:'boundless-black-2/PATCH/ALL IN ONE/BB2_1.1.0_ALL_IN_ONE.bps',name:'Boundless ALL IN ONE',ext:'bps',size:58568989}
 };
 let savedRom=null,db;
 const $=id=>document.getElementById(id);
@@ -206,7 +206,7 @@ async function downloadPatch(info,index,total){
     }
     const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}buffer=joined.buffer;
    }
-   if(buffer.byteLength<1000)throw new Error('File patch incompleto: ricevuti '+buffer.byteLength+' byte.');
+   if(buffer.byteLength!==info.size)throw new Error('Download incompleto o file non valido: '+info.name+' · ricevuti '+buffer.byteLength+' byte, attesi '+info.size+'.');
    return buffer;
   }catch(err){lastError=err;if(source<urls.length-1)setStatus(target.label+' non disponibile ('+err.message+'). Provo il server successivo…');}
  }
@@ -244,8 +244,8 @@ $('applyBtn').onclick=async()=>{
    const labels={eng:'CRC32 ROM inglese',ita:'CRC32 ROM italiana',def:'CRC32 ROM ALL IN ONE'};
    const label=labels[stageKey];
    generatedCrcs.push(label+': '+result.crc);
-   if(stageKey==='eng'&&result.crc!==expectedCrcs.eng){
-    throw new Error('Controllo CRC32 della ROM inglese non superato. Atteso: '+expectedCrcs.eng+' · Ottenuto: '+result.crc+'. Verifica la ROM originale e la patch.');
+   if(result.crc!==expectedCrcs[stageKey]){
+    throw new Error('Controllo CRC32 non superato per '+stages[i].name+'. Atteso: '+expectedCrcs[stageKey]+' · Ottenuto: '+result.crc+'. Il file risultante non verrà scaricato.');
    }
    setStatus(stages[i].name+' applicata correttamente. '+label+': '+result.crc+'\nProseguo con il passaggio successivo…','good');
   }
