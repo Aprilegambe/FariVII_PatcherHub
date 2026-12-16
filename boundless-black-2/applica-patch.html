@@ -158,40 +158,36 @@ function makeWorker(){
  return worker;
 }
 async function downloadPatch(info,index,total){
- const urls=[BASE+info.path,FALLBACK_BASE+info.path,LAST_FALLBACK_BASE+info.path];
+ const encodedPath=info.path.split('/').map(encodeURIComponent).join('/');
+ const urls=[{url:BASE+encodedPath,label:'GitHub Pages'},{url:FALLBACK_BASE+encodedPath,label:'GitHub Raw'},{url:LAST_FALLBACK_BASE+encodedPath,label:'jsDelivr CDN'}];
  let lastError;
  for(let source=0;source<urls.length;source++){
-  const url=urls[source];
+  const target=urls[source];
   try{
-   setStatus('Download patch '+index+'/'+total+': '+info.name+' · connessione '+(source===0?'GitHub Pages':'GitHub Raw / CDN di riserva')+'…');
-   const response=await fetch(url,{cache:'force-cache'});
+   setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+target.label+'…');
+   const response=await fetch(target.url,{cache:'no-store'});
    if(!response.ok)throw new Error('HTTP '+response.status);
-   const length=Number(response.headers.get('content-length'))||0;
-   if(!response.body)return await response.arrayBuffer();
-   const reader=response.body.getReader(),chunks=[];
-   let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
-   while(true){
-    const part=await reader.read();if(part.done)break;
-    const chunk=part.value;chunks.push(chunk);loaded+=chunk.length;
-    const now=performance.now();
-    if(now-lastPaint>250 || !lastPaint){
-     const mb=(loaded/1048576).toFixed(1),totalMb=length?(length/1048576).toFixed(1):'?';
-     const seconds=Math.max((now-lastTime)/1000,0.001);
-     const speed=((loaded-lastBytes)/1048576/seconds).toFixed(1);
-     setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+mb+' / '+totalMb+' MB · '+speed+' MB/s');
-     lastPaint=now;lastTime=now;lastBytes=loaded;
+   let buffer;
+   if(!response.body)buffer=await response.arrayBuffer();
+   else{
+    const reader=response.body.getReader(),chunks=[];let loaded=0,lastPaint=0,lastTime=performance.now(),lastBytes=0;
+    while(true){
+     const part=await reader.read();if(part.done)break;chunks.push(part.value);loaded+=part.value.length;
+     const now=performance.now();
+     if(now-lastPaint>250||!lastPaint){
+      const mb=(loaded/1048576).toFixed(1),rawLength=Number(response.headers.get('content-length'))||0,totalText=rawLength?(rawLength/1048576).toFixed(1):'?';
+      const speed=((loaded-lastBytes)/1048576/Math.max((now-lastTime)/1000,.001)).toFixed(1);
+      setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+mb+' / '+totalText+' MB · '+speed+' MB/s · '+target.label);
+      lastPaint=now;lastTime=now;lastBytes=loaded;
+     }
     }
+    const joined=new Uint8Array(loaded);let offset=0;for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length;}buffer=joined.buffer;
    }
-   const joined=new Uint8Array(loaded);let offset=0;
-   for(const chunk of chunks){joined.set(chunk,offset);offset+=chunk.length}
-   if(length && loaded!==length)throw new Error('Download incompleto: ricevuti '+loaded+' byte su '+length+'.');
-   return joined.buffer;
-  }catch(err){
-   lastError=err;
-   if(source<urls.length-1)setStatus('Server '+(source===0?'Pages':'Raw')+' non disponibile ('+err.message+'). Provo il successivo…');
-  }
+   if(buffer.byteLength<1000)throw new Error('File patch incompleto: ricevuti '+buffer.byteLength+' byte.');
+   return buffer;
+  }catch(err){lastError=err;if(source<urls.length-1)setStatus(target.label+' non disponibile ('+err.message+'). Provo il server successivo…');}
  }
- throw new Error('Download non riuscito da CDN e GitHub: '+(lastError?.message||'errore sconosciuto'));
+ throw new Error('Download non riuscito da GitHub Pages, GitHub Raw e jsDelivr: '+(lastError?.message||'errore sconosciuto'));
 }
 function runWorker(worker,input,patch,info,index,total){
  return new Promise((resolve,reject)=>{
