@@ -14,7 +14,7 @@ function readSavedRom(){return new Promise((resolve,reject)=>{const req=db.trans
 function writeSavedRom(value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 function deleteSavedRom(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM salvata su questo dispositivo':'ROM non salvata';$('romStatus').textContent=selected?(selected._fromStorage?'ROM recuperata dalla memoria locale.':'File selezionato: premi “Salva ROM” per conservarlo.'):'La ROM resta sul dispositivo e non viene caricata su un server.';save.disabled=!selected||!db||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!db;}
-const workerUrl=new URL('./patch-worker.js?v=20261215-pipeline1',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
+const workerUrl=new URL('./patch-worker.js?v=20261216-crc1',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
 const stages=[
  {name:'Platinum Reforged ENG',path:'PATCH/INGLESE/platino_reforged_7.3eng.xdelta',format:'xdelta',sourceCrc:'',sourceName:'ROM originale Pokémon Platino compatibile'},
  {name:'Platinum Reforged ITA',path:'PATCH/ITALIANO/PlatinumReforgedITA.bps',format:'bps',sourceCrc:'d2531c10',sourceName:'Pokémon Platinum Reforged 7.3 già patchato'}
