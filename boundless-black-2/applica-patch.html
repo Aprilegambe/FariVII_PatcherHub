@@ -193,11 +193,6 @@ async function downloadPatch(info,index,total){
  }
  throw new Error('Download non riuscito da CDN e GitHub: '+(lastError?.message||'errore sconosciuto'));
 }
-async function crc32Blob(blob){
- const bytes=new Uint8Array(await blob.arrayBuffer());let crc=0xFFFFFFFF;
- for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}
- return ((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0').toUpperCase();
-}
 function runWorker(worker,input,patch,info,index,total){
  return new Promise((resolve,reject)=>{
   const onMessage=e=>{
@@ -220,19 +215,21 @@ $('applyBtn').onclick=async()=>{
   setStatus('Avvio del motore ottimizzato…');
   worker=makeWorker();
   let buffer=await savedRom.blob.arrayBuffer();
+  const generatedCrcs=[];
   for(let i=0;i<stages.length;i++){
    const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
    const result=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
    buffer=result.buffer;
    if(stages[i].ext==='bps'){
     const label=stages[i]===PATCHES.ita?'CRC32 ROM italiana':'CRC32 ROM ALL IN ONE';
+    generatedCrcs.push(label+': '+result.crc);
     setStatus(stages[i].name+' applicata correttamente. '+label+': '+result.crc+'\nProseguo con il passaggio successivo…','good');
    }
   }
   const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 ALL IN ONE';
   const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  setStatus('Completato! '+chosenName+' è stata generata e il download è partito.\nCRC32 finale: '+(await crc32Blob(blob)),'good');
+  setStatus('Completato! '+chosenName+' è stata generata e il download è partito.'+(generatedCrcs.length?'\n\n'+generatedCrcs.join('\n'):''),'good');
  }catch(e){console.error(e);setStatus('Errore: '+e.message,'bad')}
  finally{if(worker)worker.terminate();$('applyBtn').disabled=!savedRom}
 };
