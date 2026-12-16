@@ -11,3 +11,7 @@
 .status.error{display:block;margin:18px 0;padding:16px 18px;border:2px solid #ff5b68;border-left-width:7px;border-radius:14px;background:linear-gradient(110deg,#481b25,#2a171e);color:#fff1f2;font-weight:800;line-height:1.55}
 .status.success{color:#ff9baa;font-weight:800}
 .drop.drag{border-color:var(--red);background:#24121a}
+
+/* Accessibilità: focus e animazioni */
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
