@@ -187,15 +187,17 @@ button.danger{background:#3a202b;color:#ffb5b5;border:1px solid #75404a}
 /* Accessibilità tastiera e movimento ridotto */
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent,var(--electric));outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.rom-warning{margin:0 0 18px;padding:16px 18px;border:1px solid #d59b43;border-left:5px solid #e6ad4d;border-radius:13px;background:linear-gradient(120deg,#302516,#19160f);color:#fff1d2;font-size:.92rem;line-height:1.55}.rom-warning p{margin:7px 0 0;color:#e8d8b8}.rom-warning strong{color:#ffd27b}
 </style>
 </head>
 <body>
 <main>
 <div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Platinum%20Reforged%20ITA.jpg?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links"><a href="index.html">Home</a><a href="applica-patch-ios.html">iOS</a><a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div>
-<header class="top"><div><div class="eyebrow">Platinum Reforged · Traduzione italiana · v0.7.3</div><h1>Prepara la tua ROM.</h1><p>Carica la ROM originale compatibile di Pokémon Platino. Potrai scegliere se giocare in inglese oppure applicare anche la traduzione italiana.</p></div><img class="hero-art" src="../images/Artwork%20Platinum%20Reforged%20ITA.png" alt="Artwork di Pokémon Platinum Reforged"></header>
+<header class="top"><div><div class="eyebrow">Platinum Reforged · Traduzione italiana · v0.7.3</div><h1>Prepara la tua ROM.</h1><p>Carica una copia pulita e non modificata di Pokémon Platino, compatibile con il progetto. Deve essere la ROM originale, senza traduzioni, patch o altre modifiche: il patcher partirà da quella e applicherà automaticamente le patch necessarie.</p></div><img class="hero-art" src="../images/Artwork%20Platinum%20Reforged%20ITA.png" alt="Artwork di Pokémon Platinum Reforged"></header>
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
- <p class="sub">Carica direttamente la ROM originale compatibile di Pokémon Platino. La ROM verrà conservata solo in questo browser e su questo dispositivo.</p>
+ <div class="rom-warning"><strong>ATTENZIONE: devi caricare la ROM originale, senza modifiche.</strong><p>Serve una copia pulita del gioco base, identica a quella di partenza: non deve essere già tradotta, patchata, modificata o personalizzata in alcun modo. Non caricare una ROM che hai già elaborato con altre patch o hack. Il sito applicherà tutte le modifiche necessarie partendo da zero.</p><p><strong>In breve:</strong> seleziona il file .nds originale, mai modificato. Se lo carichi in formato ZIP, all'interno deve esserci quella stessa ROM pulita.</p></div>
  <label class="filebox drop" for="rom"><input id="rom" type="file" accept=".nds,.zip,application/octet-stream"><div id="selected" class="filename">Nessuna ROM selezionata</div></label>
  <div class="row"><button id="saveRomBtn" class="secondary" type="button" disabled>Salva ROM su questo dispositivo</button><button id="removeRomBtn" class="danger" type="button" disabled>Elimina ROM salvata</button></div>
  <div id="romStatus" class="status">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
