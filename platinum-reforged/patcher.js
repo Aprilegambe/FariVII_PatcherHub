@@ -13,7 +13,7 @@ function openRomDB(){return new Promise((resolve,reject)=>{const req=indexedDB.o
 function readSavedRom(){return new Promise((resolve,reject)=>{const req=db.transaction(STORE).objectStore(STORE).get(ROM_KEY);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
 function writeSavedRom(value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 function deleteSavedRom(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(ROM_KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
-function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM salvata su questo dispositivo':'ROM non salvata';$('romStatus').textContent=selected?(selected._fromStorage?'ROM recuperata dalla memoria locale.':'File selezionato: premi “Salva ROM” per conservarlo.'):'La ROM resta sul dispositivo e non viene caricata su un server.';save.disabled=!selected||!db||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!db;}
+function updateMemoryUI(){const tag=$('savedTag'),save=$('saveRomBtn'),remove=$('removeRomBtn');if(!tag)return;tag.textContent=selected&&selected._fromStorage?'ROM verificata':'Nessuna ROM';$('romStatus').textContent=selected?(selected._fromStorage?'ROM verificata e recuperata da questo dispositivo.':'ROM verificata. Puoi salvarla su questo dispositivo per ritrovarla la prossima volta.'):'La ROM rimane sul dispositivo: non viene caricata su GitHub.';save.disabled=!selected||!db||!!selected._fromStorage||selected.size>512*1024*1024;remove.disabled=!selected||!db;}
 const workerUrl=new URL('./patch-worker.js?v=20261216-crc1',document.currentScript.src);let selected=null,resultUrl=null,worker=null,running=false,completed=false;
 const stages=[
  {name:'Platinum Reforged ENG',path:'PATCH/INGLESE/platino_reforged_7.3eng.xdelta',format:'xdelta',sourceCrc:'',sourceName:'ROM originale Pokémon Platino compatibile'},
@@ -22,23 +22,13 @@ const stages=[
 const status=(m,t='')=>{$('status').textContent=m;$('status').className='status'+(t?' '+t:'');};
 const EXPECTED_ROM_CRC='69d628e8';
 let validationToken=0;
-const CRC32_TABLES=(()=>{
- const tables=Array.from({length:8},()=>new Uint32Array(256));
- for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);tables[0][n]=c>>>0;}
- for(let k=1;k<8;k++)for(let n=0;n<256;n++){const c=tables[k-1][n];tables[k][n]=((c>>>8)^tables[0][c&255])>>>0;}
- return tables;
-})();
+const CRC32_TABLE=(()=>{const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);table[n]=c>>>0;}return table;})();
 async function calculateFileCrc32(file){
  let crc=0xffffffff;
  const chunkSize=16*1024*1024;
  for(let offset=0;offset<file.size;offset+=chunkSize){
   const bytes=new Uint8Array(await file.slice(offset,Math.min(offset+chunkSize,file.size)).arrayBuffer());
-  let i=0;
-  for(;i+8<=bytes.length;i+=8){
-   crc^=(bytes[i]|(bytes[i+1]<<8)|(bytes[i+2]<<16)|(bytes[i+3]<<24));
-   crc=(CRC32_TABLES[7][crc&255]^CRC32_TABLES[6][(crc>>>8)&255]^CRC32_TABLES[5][(crc>>>16)&255]^CRC32_TABLES[4][crc>>>24]^CRC32_TABLES[3][bytes[i+4]]^CRC32_TABLES[2][bytes[i+5]]^CRC32_TABLES[1][bytes[i+6]]^CRC32_TABLES[0][bytes[i+7]])>>>0;
-  }
-  for(;i<bytes.length;i++)crc=(crc>>>8)^CRC32_TABLES[0][(crc^bytes[i])&255];
+  for(let i=0;i<bytes.length;i++)crc=(crc>>>8)^CRC32_TABLE[(crc^bytes[i])&255];
   await new Promise(resolve=>setTimeout(resolve,0));
  }
  return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
