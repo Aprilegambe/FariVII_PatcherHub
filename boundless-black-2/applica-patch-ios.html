@@ -3,247 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211536">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="Guida per applicare manualmente le patch di Pokémon Boundless Black 2 su iPhone e iPad con Phosphor Emulator.">
 <link rel="icon" type="image/png" href="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216">
-<link rel="shortcut icon" type="image/png" href="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216">
 <link rel="apple-touch-icon" href="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216">
-<title>Patcher iOS sperimentale · Boundless Black 2</title>
+<title>iPhone e iPad · Boundless Black 2</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-:root{color-scheme:dark;--bg:#080b10;--panel:#111820;--panel2:#17232e;--line:#263b4a;--text:#f1f8fc;--muted:#a9bac5;--electric:#00d9ff;--blue:#278dff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:0;color:var(--text);background:radial-gradient(ellipse at 75% -15%,#12354b 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#101d2a 0,transparent 45%),var(--bg);line-height:1.6}
-main{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:30px 0 24px}
-.hubbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:800;text-decoration:none}
-.brand-mark{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#17232e,#0b1118);color:var(--electric);font-size:1.2rem}
-.hub-links{display:flex;flex-wrap:wrap;gap:9px}.hub-links a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.88rem;text-decoration:none}.hub-links a:hover{color:#fff;border-color:#1689a6}
-.top{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:32px;margin:18px 0 30px}
-.eyebrow{color:var(--electric);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.top h1{margin:10px 0 16px;font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.055em}
-.top p{max-width:620px;color:var(--muted);font-size:1.05rem;margin:8px 0}
-.top a{color:var(--electric);font-weight:700;text-decoration:none}
-.hero-art{display:block;width:100%;height:280px;object-fit:contain;border:1px solid #263b4a;border-radius:22px;background:linear-gradient(145deg,#17232e,#0b1118);box-shadow:0 22px 65px #0008}
-.card{background:linear-gradient(145deg,#141e28,#0e141b);border:1px solid var(--line);border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 14px 35px #0003}
-h2{font-size:1.08rem;margin:0 0 14px}.sub{color:var(--muted);font-size:.9rem;margin-top:-8px;margin-bottom:16px}
-.filebox{border:1px dashed #31566a;border-radius:16px;padding:20px;text-align:center;background:#0c141c}
-input[type=file]{max-width:100%;color:var(--muted)}.filename{margin-top:10px;color:#39c98a;font-size:.9rem;overflow-wrap:anywhere}
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.choice{display:flex;align-items:flex-start;gap:12px;min-height:112px;padding:16px;border:1px solid var(--line);border-radius:15px;background:#101820;cursor:pointer;transition:transform .18s,border-color .18s}
-.choice:hover{transform:translateY(-2px);border-color:#1689a6}.choice:has(input:checked){border-color:var(--electric);background:linear-gradient(145deg,#102b38,#111b25);box-shadow:0 0 0 1px #00d9ff22}
-.choice input{margin-top:5px;accent-color:var(--electric)}.choice strong{display:block}.choice small{display:block;color:var(--muted);margin-top:5px;line-height:1.45}
-button{border:0;border-radius:11px;padding:13px 17px;font:inherit;font-weight:800;font-size:.96rem;cursor:pointer;background:linear-gradient(100deg,#00badb,#278dff);color:#061018;transition:filter .15s,transform .15s}
-button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}button.secondary{background:#263b4a;color:var(--text);border:1px solid var(--line)}button.danger{background:#3a202b;color:#ffb5b5;border:1px solid #75404a}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row button{flex:1}
-.tag{font-size:.75rem;padding:4px 8px;border-radius:20px;background:#20334e;color:#a9caff}
-.status{margin-top:14px;padding:12px 14px;border:1px solid #263b4a;border-radius:10px;background:#0d1720;color:var(--muted);font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
-.status.good{color:#39c98a;border-color:#28634e}.status.bad{color:#ff7373;border-color:#75404a}
-.foot{text-align:center;color:var(--muted);font-size:.82rem;margin:28px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
-@media(max-width:900px){.choices{grid-template-columns:1fr}.choice{min-height:0}}
-@media(max-width:720px){main{width:min(100% - 24px,560px);padding-top:18px}.top{grid-template-columns:1fr;gap:22px}.top h1{font-size:clamp(42px,12vw,62px)}.hero-art{height:230px}.card{padding:16px}.hubbar{align-items:flex-start;flex-direction:column}.row button{flex-basis:100%}}
-
-/* Layout comune del patcher FariVII: cambia soltanto il colore del progetto. */
-.hubbar .brand img{display:block;width:44px;height:44px;flex:0 0 44px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
-
-:root{--accent:var(--electric,#00d9ff)}
-:root{--accent-soft:color-mix(in srgb,var(--accent) 16%,transparent)}
-.hubbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-.hub-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-.hub-links a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.88rem;text-decoration:none}
-.top{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;margin:18px 0 30px}
-.hero-art{display:block;width:100%;height:280px;max-height:390px;object-fit:contain;border:1px solid var(--line);border-radius:20px;background:var(--panel2);box-shadow:0 18px 48px #0006}
-.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel),var(--panel2));padding:22px;margin:20px 0;box-shadow:0 14px 35px #0003}
-.filebox{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;margin:16px 0;padding:22px 18px;border:1px dashed var(--accent);border-radius:15px;background:var(--panel2);text-align:center}
-.filebox input[type=file]{display:block;width:100%;max-width:100%;min-width:0;margin:0 auto;color:var(--muted);font:inherit;text-align:left}
-.filebox input[type=file]::file-selector-button{margin:0 12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
-.filename{display:block;width:100%;min-width:0;margin-top:12px;overflow-wrap:anywhere;word-break:break-word}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:14px 0}
-.choice{display:flex;align-items:flex-start;gap:12px;min-height:100px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);cursor:pointer}
-.choice:has(input:checked){border-color:var(--accent);background:linear-gradient(145deg,var(--accent-soft),var(--panel2));box-shadow:0 0 0 1px var(--accent-soft)}
-.choice input{margin-top:5px;accent-color:var(--accent)}
-button,#applyBtn,#patchBtn{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(110deg,var(--accent),color-mix(in srgb,var(--accent) 72%,#ffffff));color:#17110c;font:inherit;font-weight:850;cursor:pointer;transition:filter .15s,transform .15s}
-button:hover:not(:disabled),#applyBtn:hover:not(:disabled),#patchBtn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
-button:disabled,#applyBtn:disabled,#patchBtn:disabled{opacity:.48;cursor:not-allowed;transform:none}
-#applyBtn,#patchBtn{width:100%;min-height:56px;margin-top:16px}
-button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-button.danger{background:#3a202b;color:#ffb5b5;border:1px solid #75404a}
-.status{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--muted);font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
-.tag{background:var(--accent-soft);color:var(--accent)}
-.progress-track{background:var(--line)}.progress-bar{background:var(--accent)}
-@media(max-width:720px){.hubbar{align-items:flex-start;flex-direction:column}.hub-links{gap:7px}.top{grid-template-columns:1fr;gap:20px}.hero-art{height:230px}.card{padding:16px}.choices{grid-template-columns:1fr}.choice{min-height:0}.row button{flex-basis:100%}.filebox{padding:18px 12px}.filebox input[type=file]{font-size:.82rem}.filebox input[type=file]::file-selector-button{display:block;margin:0 auto 10px}}
+:root{color-scheme:dark;--bg:#080b10;--panel:#111820;--panel2:#17232e;--line:#263b4a;--text:#f1f8fc;--muted:#a9bac5;--accent:#00d9ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:0;color:var(--text);background:radial-gradient(ellipse at 75% -15%,#12354b 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#101d2a 0,transparent 45%),var(--bg);line-height:1.65}
+main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:26px 0 34px}
+.hubbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:800;text-decoration:none}.brand img{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.hub-links{display:flex;flex-wrap:wrap;gap:8px}.hub-links a{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.86rem;text-decoration:none}.hub-links a:hover{color:#fff;border-color:var(--accent)}
+.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#142431,#101820);box-shadow:0 18px 48px #0005}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;letter-spacing:-.05em;margin:10px 0 12px}.hero p{color:var(--muted);max-width:720px;margin:0;font-size:1.02rem}
+.card{margin:20px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 14px 35px #0003}
+h2{font-size:1.22rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}.muted{color:var(--muted)}p{margin:8px 0}.notice{padding:14px 16px;margin:14px 0;border:1px solid #31566a;border-radius:12px;background:#0c1821;color:#c5d8e2}.notice strong{color:var(--text)}
+.downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.download{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f;color:var(--text);text-decoration:none;transition:.18s}.download:hover{transform:translateY(-2px);border-color:var(--accent);background:#10232d}.download strong{font-size:.98rem}.download small{color:var(--muted);line-height:1.45}.download span{margin-top:auto;color:var(--accent);font-weight:800;font-size:.88rem}
+.steps{display:grid;gap:12px;margin-top:16px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e171f}.num{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#103344;color:var(--accent);font-weight:900}.step p{color:var(--muted);margin:5px 0 0}.step a{color:var(--accent);font-weight:700;text-decoration:none}.step a:hover{text-decoration:underline}
+ol,ul{padding-left:22px}li{margin:6px 0;color:var(--muted)}code{padding:2px 6px;border-radius:6px;background:#263b4a;color:#eafaff}
+footer{text-align:center;color:#8396a3;font-size:.82rem;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:720px){main{width:calc(100% - 24px);padding-top:16px}.hubbar{align-items:flex-start;flex-direction:column}.hero,.card{padding:19px}.downloads{grid-template-columns:1fr}.step{grid-template-columns:34px 1fr;gap:10px}.num{width:32px;height:32px}}
 </style>
 </head>
 <body>
 <main>
-<div class="hubbar"><a class="brand" href="../index.html"><img src="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>FariVII PatcherHub</span></a><nav class="hub-links"><a href="index.html">Home</a><a href="https://b4yaa.github.io/boundless-black-2/docs/" target="_blank" rel="noopener noreferrer">Wiki ↗</a><a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav></div>
-<header class="top"><div><div class="eyebrow">Boundless Black 2 · iOS sperimentale</div><h1>Patcher per iOS.</h1><p>Versione di prova per iPhone e iPad. Carica la ROM originale, scegli la versione e attendi il completamento senza chiudere Safari.</p></div><img class="hero-art" src="../images/Artwork%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2"></header>
+<div class="hubbar">
+ <a class="brand" href="../index.html"><img src="../images/Favicon%20Boundless%20Black%202%20ITA.png?v=20261216" alt=""><span>FariVII PatcherHub</span></a>
+ <nav class="hub-links"><a href="index.html">Home</a><a href="applica-patch.html">Patcher PC / Android</a><a href="tutorial.html">Tutorial</a><a href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a></nav>
+</div>
+<header class="hero">
+ <div class="eyebrow">Pokémon Boundless Black 2 · Guida iOS</div>
+ <h1>iPhone e iPad</h1>
+ <p>Applica manualmente le patch con Phosphor Emulator partendo da una ROM originale pulita. Il patcher automatico iOS è stato accantonato: qui trovi i file necessari e la procedura passo dopo passo.</p>
+</header>
 <section class="card">
- <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">In attesa</span></div>
- <p class="sub">In questa versione di prova la ROM viene usata soltanto per questa sessione e non viene salvata nel browser.</p>
- <div class="filebox"><input id="romFile" type="file"><div id="romName" class="filename">Nessuna ROM salvata</div></div>
- 
- <div id="romStatus" class="status">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
+ <h2>Prima di iniziare</h2>
+ <ul>
+  <li>Una ROM originale pulita di Pokémon Nero 2 compatibile con Boundless Black 2. Conserva una copia di sicurezza dell'originale prima di applicare qualsiasi patch.</li>
+  <li>La patch inglese di Boundless Black 2 versione 1.1.0, disponibile sul sito di Magickappy.</li>
+  <li>La patch della traduzione italiana versione 1.1.0, scaricabile qui sotto.</li>
+  <li>La patch ALL IN ONE versione 1.1.0, facoltativa, scaricabile qui sotto.</li>
+ </ul>
+ <div class="notice"><strong>Importante:</strong> parti sempre dalla ROM originale. Applica prima la patch inglese, poi la traduzione italiana e solo alla fine, se desideri, la patch ALL IN ONE. Non applicare le patch direttamente alla ROM originale una dopo l'altra senza rispettare quest'ordine.</div>
 </section>
 <section class="card">
- <h2>2. Scegli la versione</h2>
- <p class="sub">Il sito applicherà automaticamente tutte le patch precedenti, nell'ordine corretto.</p>
- <div class="choices">
-  <label class="choice"><input type="radio" name="version" value="eng" checked><span><strong>Boundless ENG</strong><small>ROM originale → patch inglese</small></span></label>
-  <label class="choice"><input type="radio" name="version" value="ita"><span><strong>Boundless ITA</strong><small>ROM originale → inglese → italiano</small></span></label>
-  <label class="choice"><input type="radio" name="version" value="def"><span><strong>Boundless ALL IN ONE</strong><small>ROM originale → inglese → italiano → ALL IN ONE</small></span></label>
+ <h2>Scarica le patch</h2>
+ <p class="muted">Scarica i file sul dispositivo tramite i collegamenti qui sotto. La patch inglese è ospitata da Magickappy; le patch italiane sono distribuite dalla Patcher Hub.</p>
+ <div class="downloads">
+  <a class="download" href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener noreferrer"><strong>Patch inglese · v1.1.0</strong><small>Formato XDelta · sito ufficiale del progetto</small><span>Vai a Magickappy ↗</span></a>
+  <a class="download" href="https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps" download><strong>Traduzione italiana · v1.1.0</strong><small>Formato BPS · file della Patcher Hub</small><span>Scarica patch ↓</span></a>
+  <a class="download" href="https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/boundless-black-2/PATCH/ALL%20IN%20ONE/BB2_1.1.0_ALL_IN_ONE.bps" download><strong>ALL IN ONE · v1.1.0</strong><small>Formato BPS · facoltativa, da applicare dopo l'italiano</small><span>Scarica patch ↓</span></a>
  </div>
- <button id="applyBtn" type="button" disabled>Applica la versione selezionata</button>
- <div id="status" class="status">Carica o recupera una ROM salvata per iniziare.</div>
 </section>
-<p class="foot">Versione iOS sperimentale: elaborazione locale, nessun caricamento della ROM su un server. Se Safari sembra bloccarsi, non chiudere la pagina e segnala in quale passaggio succede.</p>
+<section class="card">
+ <h2>Applicare le patch con Phosphor Emulator</h2>
+ <div class="steps">
+  <article class="step"><div class="num">1</div><div><h3>Scarica e apri Phosphor Emulator</h3><p>Scarica Phosphor Emulator dallo store e avvia l'applicazione.</p></div></article>
+  <article class="step"><div class="num">2</div><div><h3>Seleziona la ROM originale</h3><p>Premi su <strong>Add</strong>, seleziona <strong>Patch a Game</strong> e scegli la ROM originale di Pokémon Nero 2 compatibile con Boundless Black 2.</p></div></article>
+  <article class="step"><div class="num">3</div><div><h3>Applica la patch inglese di Boundless Black 2 versione 1.1.0</h3><p>Tornato nella schermata principale dell'app, tieni premuto sul riquadro della ROM. Nel menu seleziona <strong>Apply ROM Patch</strong>. Individua il file <code>.xdelta</code> inglese scaricato da Magickappy e premi <strong>Apply</strong>.</p></div></article>
+  <article class="step"><div class="num">4</div><div><h3>Applica la traduzione italiana versione 1.1.0</h3><p>Quando la procedura è terminata, tieni nuovamente premuto sul riquadro della ROM modificata e seleziona <strong>Apply ROM Patch</strong>. Scegli il file <code>.bps</code> della traduzione italiana e premi <strong>Apply</strong>. La ROM ottenuta sarà Boundless Black 2 versione 1.1.0 in italiano (CRC32: <code>4E855293</code>).</p></div></article>
+  <article class="step"><div class="num">5</div><div><h3>Applica un'eventuale patch aggiuntiva</h3><p>Se desideri applicare anche la patch ALL IN ONE, ripeti lo stesso procedimento scegliendo il relativo file <code>.bps</code>. La patch ALL IN ONE versione 1.1.0 va applicata solo dopo la traduzione italiana e genera la ROM completa (CRC32: <code>AA56F563</code>). Prima di procedere, verifica che Phosphor Emulator supporti il formato BPS; in caso contrario applica la patch dalla pagina ALL IN ONE del nostro sito.</p></div></article>
+  <article class="step"><div class="num">6</div><div><h3>Salva la ROM modificata</h3><p>Al termine, tieni premuto sul riquadro della ROM e scorri il menu fino alla voce <strong>Condividi</strong>. Premi su <strong>Condividi</strong> e successivamente seleziona <strong>Salva su File</strong>. Scegli la cartella in cui vuoi conservare la ROM.</p></div></article>
+  <article class="step"><div class="num">7</div><div><h3>Scegli dove giocare</h3><p>Hai terminato! Puoi giocare direttamente su Phosphor Emulator oppure trasferire la ROM su un altro emulatore compatibile, a tua scelta.</p></div></article>
+ </div>
+</section>
+<footer><strong>Boundless Black 2</strong> è un hack di Magickappy. Traduzione italiana a cura di Farivii.<br>Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Progetto fan-made non ufficiale.</footer>
 </main>
-<script>
-const DB_NAME='rom-patcher-ios-test-db', STORE='roms', KEY='boundless-black-2-ios-test';
-const BASE='https://aprilegambe.github.io/FariVII_PatcherHub/';
-const FALLBACK_BASE='https://raw.githubusercontent.com/Aprilegambe/FariVII_PatcherHub/main/';
-const LAST_FALLBACK_BASE='https://cdn.jsdelivr.net/gh/Aprilegambe/FariVII_PatcherHub@main/';
-const PATCHES={
- eng:{path:'boundless-black-2/PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta',name:'Boundless ENG',ext:'xdelta'},
- ita:{path:'boundless-black-2/PATCH/ITALIANO/BB2_1.1.0_ITA.bps',name:'Boundless ITA',ext:'bps'},
- def:{path:'boundless-black-2/PATCH/ALL IN ONE/BB2_1.1.0_ALL_IN_ONE.bps',name:'Boundless ALL IN ONE',ext:'bps'}
-};
-let savedRom=null,db;
-const $=id=>document.getElementById(id);
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-function dbGet(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get(KEY);r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}
-function dbPut(v){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-function dbDelete(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-function setStatus(msg,kind=''){ $('status').textContent=msg;$('status').className='status '+kind}
-const EXPECTED_ROM_CRC='d4427fd1';
-let validationToken=0;
-const CRC32_TABLES=(()=>{
- const tables=Array.from({length:8},()=>new Uint32Array(256));
- for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);tables[0][n]=c>>>0;}
- for(let k=1;k<8;k++)for(let n=0;n<256;n++){const c=tables[k-1][n];tables[k][n]=((c>>>8)^tables[0][c&255])>>>0;}
- return tables;
-})();
-async function calculateFileCrc32(file){
- let crc=0xffffffff;
- const chunkSize=2*1024*1024;
- for(let offset=0;offset<file.size;offset+=chunkSize){
-  const bytes=new Uint8Array(await file.slice(offset,Math.min(offset+chunkSize,file.size)).arrayBuffer());
-  let i=0;
-  for(;i+8<=bytes.length;i+=8){
-   crc^=(bytes[i]|(bytes[i+1]<<8)|(bytes[i+2]<<16)|(bytes[i+3]<<24));
-   crc=(CRC32_TABLES[7][crc&255]^CRC32_TABLES[6][(crc>>>8)&255]^CRC32_TABLES[5][(crc>>>16)&255]^CRC32_TABLES[4][crc>>>24]^CRC32_TABLES[3][bytes[i+4]]^CRC32_TABLES[2][bytes[i+5]]^CRC32_TABLES[1][bytes[i+6]]^CRC32_TABLES[0][bytes[i+7]])>>>0;
-  }
-  for(;i<bytes.length;i++)crc=(crc>>>8)^CRC32_TABLES[0][(crc^bytes[i])&255];
-  await new Promise(resolve=>setTimeout(resolve,0));
- }
- return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
-}
-function setRomUI(){const has=!!savedRom;$('savedTag').textContent=has?'ROM verificata':'Nessuna ROM';$('savedTag').style.color=has?'#39c98a':'';$('romName').textContent=has?savedRom.name+' · '+(savedRom.blob.size/1048576).toFixed(1)+' MB':'Nessuna ROM selezionata';$('applyBtn').disabled=!has;}
-$('romFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const token=++validationToken;savedRom=null;setRomUI();$('romName').textContent=f.name+' · verifica in corso…';$('romStatus').textContent='Controllo della ROM originale…';setStatus('Controllo della ROM originale… Attendi il completamento del CRC32.');try{const actual=await calculateFileCrc32(f);if(token!==validationToken)return;if(actual!==EXPECTED_ROM_CRC){$('romFile').value='';setRomUI();$('romStatus').textContent='ROM rifiutata: CRC32 non corrispondente.';$('romStatus').className='status bad';setStatus('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'bad');return;}savedRom={name:f.name,blob:f};setRomUI();$('romStatus').textContent='ROM originale verificata. CRC32: '+actual.toUpperCase();$('romStatus').className='status good';setStatus('ROM originale verificata correttamente. Puoi procedere.','good');}catch(error){if(token!==validationToken)return;$('romFile').value='';savedRom=null;setRomUI();$('romStatus').textContent='Errore durante la verifica: '+error.message;setStatus('Impossibile verificare la ROM: '+error.message,'bad');}});
-const CDN='https://cdn.jsdelivr.net/gh/marcrobledo/RomPatcher.js@master/rom-patcher-js/';
-function makeWorker(){
- const source=`
- const CDN='${CDN}';
- const FILES=${JSON.stringify(["modules/BinFile.js","modules/HashCalculator.js","modules/RomPatcher.format.ips.js","modules/RomPatcher.format.ups.js","modules/RomPatcher.format.aps_n64.js","modules/RomPatcher.format.aps_gba.js","modules/RomPatcher.format.bps.js","modules/RomPatcher.format.rup.js","modules/RomPatcher.format.ppf.js","modules/RomPatcher.format.bdf.js","modules/RomPatcher.format.pmsr.js","modules/RomPatcher.format.vcdiff.js","RomPatcher.js"])};
- let ready=false;
- self.onmessage=async e=>{
-  const d=e.data;
-  if(d.type!=='apply')return;
-  try{
-   if(!ready){
-    for(const f of FILES)importScripts(CDN+f);
-    if(typeof RomPatcher==='undefined'||typeof BinFile==='undefined')throw new Error('Motore patch non disponibile.');
-    ready=true;
-   }
-   self.postMessage({type:'working',index:d.index,name:d.name});
-   const rom=new BinFile(d.input);rom.fileName=d.romName;
-   const pf=new BinFile(d.patch);pf.fileName=d.patchName;
-   const patch=RomPatcher.parsePatchFile(pf);
-   if(!patch)throw new Error('Formato patch non riconosciuto: '+d.name);
-   if(typeof patch.validateSource==='function'&&!patch.validateSource(rom,0))throw new Error('La ROM risultante non è compatibile con la patch '+d.name+'.');
-   const out=RomPatcher.applyPatch(rom,patch,{requireValidation:false,outputSuffix:false});
-   const view=out._u8array;
-   // Calcola il CRC32 della ROM risultante: per ITA e ALL IN ONE non serve più inserirlo a mano.
-   const tables=Array.from({length:8},()=>new Uint32Array(256));
-   for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xEDB88320:0);tables[0][n]=c>>>0;}
-   for(let k=1;k<8;k++)for(let n=0;n<256;n++){const c=tables[k-1][n];tables[k][n]=((c>>>8)^tables[0][c&255])>>>0;}
-   let crc=0xFFFFFFFF,i=0;
-   for(;i+8<=view.length;i+=8){
-    crc^=(view[i]|(view[i+1]<<8)|(view[i+2]<<16)|(view[i+3]<<24));
-    crc=(tables[7][crc&255]^tables[6][(crc>>>8)&255]^tables[5][(crc>>>16)&255]^tables[4][crc>>>24]^tables[3][view[i+4]]^tables[2][view[i+5]]^tables[1][view[i+6]]^tables[0][view[i+7]])>>>0;
-   }
-   for(;i<view.length;i++)crc=(crc>>>8)^tables[0][(crc^view[i])&255];
-   crc=((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0').toUpperCase();
-   const result=(view.byteOffset===0&&view.byteLength===view.buffer.byteLength)?view.buffer:view.buffer.slice(view.byteOffset,view.byteOffset+view.byteLength);
-   self.postMessage({type:'done',index:d.index,buffer:result,crc},[result]);
-  }catch(err){self.postMessage({type:'error',message:err&&err.message?err.message:String(err)})}
- };
- `;
- const workerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
- const worker=new Worker(workerUrl);
- URL.revokeObjectURL(workerUrl);
- return worker;
-}
-async function downloadPatch(info,index,total){
- const encodedPath=info.path.split('/').map(encodeURIComponent).join('/');
- const urls=[{url:BASE+encodedPath,label:'GitHub Pages'},{url:FALLBACK_BASE+encodedPath,label:'GitHub Raw'},{url:LAST_FALLBACK_BASE+encodedPath,label:'jsDelivr CDN'}];
- let lastError;
- for(let source=0;source<urls.length;source++){
-  const target=urls[source];
-  try{
-   setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+target.label+'…');
-   const response=await fetch(target.url,{cache:'no-store'});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   setStatus('Download patch '+index+'/'+total+': '+info.name+' · '+target.label+'…');
-   const buffer=await response.arrayBuffer();
-   if(buffer.byteLength<1000)throw new Error('File patch incompleto: ricevuti '+buffer.byteLength+' byte.');
-   return buffer;
-  }catch(err){lastError=err;if(source<urls.length-1)setStatus(target.label+' non disponibile ('+err.message+'). Provo il server successivo…');}
- }
- throw new Error('Download non riuscito da GitHub Pages, GitHub Raw e jsDelivr: '+(lastError?.message||'errore sconosciuto'));
-}
-function runWorker(worker,input,patch,info,index,total){
- return new Promise((resolve,reject)=>{
-  const onMessage=e=>{
-   const d=e.data;
-   if(d.type==='working'){setStatus('Applicazione '+info.name+' ('+index+')… Il browser sta elaborando la ROM.')}
-   if(d.type==='done'){worker.removeEventListener('message',onMessage);resolve({buffer:d.buffer,crc:d.crc})}
-   if(d.type==='error'){worker.removeEventListener('message',onMessage);reject(new Error(d.message))}
-  };
-  worker.addEventListener('message',onMessage);
-  worker.postMessage({type:'apply',input,patch,name:info.name,index,romName:savedRom.name,patchName:info.path.split('/').pop()},[input,patch]);
- });
-}
-$('applyBtn').onclick=async()=>{
- if(!savedRom)return;
- const chosen=document.querySelector('input[name="version"]:checked').value;
- const stages=chosen==='eng'?[PATCHES.eng]:chosen==='ita'?[PATCHES.eng,PATCHES.ita]:[PATCHES.eng,PATCHES.ita,PATCHES.def];
- $('applyBtn').disabled=true;
- let worker;
- try{
-  setStatus('Avvio del motore ottimizzato…');
-  worker=makeWorker();
-  let buffer=await savedRom.blob.arrayBuffer();
-  const generatedCrcs=[];
-  for(let i=0;i<stages.length;i++){
-   const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
-   const result=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
-   buffer=result.buffer;
-   const expectedCrcs={eng:'EDD59D15',ita:'4E855293',def:'AA56F563'};
-   const stageKey=stages[i]===PATCHES.eng?'eng':stages[i]===PATCHES.ita?'ita':'def';
-   const labels={eng:'CRC32 ROM inglese',ita:'CRC32 ROM italiana',def:'CRC32 ROM ALL IN ONE'};
-   const label=labels[stageKey];
-   generatedCrcs.push(label+': '+result.crc);
-   if(stageKey==='eng'&&result.crc!==expectedCrcs.eng){
-    throw new Error('Controllo CRC32 della ROM inglese non superato. Atteso: '+expectedCrcs.eng+' · Ottenuto: '+result.crc+'. Verifica la ROM originale e la patch.');
-   }
-   setStatus(stages[i].name+' applicata correttamente. '+label+': '+result.crc+'\nProseguo con il passaggio successivo…','good');
-  }
-  const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 ALL IN ONE';
-  const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  setStatus('Completato! '+chosenName+' è stata generata e il download è partito.'+(generatedCrcs.length?'\n\n'+generatedCrcs.join('\n'):''),'good');
- }catch(e){console.error(e);setStatus('Errore: '+e.message,'bad')}
- finally{if(worker)worker.terminate();$('applyBtn').disabled=!savedRom}
-};
-setRomUI();setStatus('Carica la ROM originale per iniziare.');
-</script>
-</body></html>
+</body>
+</html>
