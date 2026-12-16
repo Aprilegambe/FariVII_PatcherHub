@@ -249,7 +249,7 @@ $('applyBtn').onclick=async()=>{
    const patchBuffer=await downloadPatch(stages[i],i+1,stages.length);
    const result=await runWorker(worker,buffer,patchBuffer,stages[i],i+1,stages.length);
    buffer=result.buffer;
-   const expectedCrcs={eng:'EDD59D15',ita:'4E855293',def:'AA56F563'};
+   const expectedCrcs={eng:'EDD59D15',ita:'C6BFCC99',def:'51B31FB2'};
    const stageKey=stages[i]===PATCHES.eng?'eng':stages[i]===PATCHES.ita?'ita':'def';
    const labels={eng:'CRC32 ROM inglese',ita:'CRC32 ROM italiana',def:'CRC32 ROM ALL IN ONE'};
    const label=labels[stageKey];
