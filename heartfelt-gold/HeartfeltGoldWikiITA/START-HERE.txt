@@ -1,0 +1,11 @@
+Heartfelt Gold – guida del giocatore (edizione italiana) — v1.0.15
+
+1. Apri index.html in un browser moderno (computer, tablet o telefono).
+2. Usa il menu (pulsante "Menu" su telefono e tablet) per consultare storia, Pokédex, allenatori, Pokémon selvatici, negozi, strumenti ed evoluzioni.
+3. Cerca all'interno di una sezione, oppure scegli "Testo più grande" se ti serve.
+4. Apri Rematch-Trainer-Guide.html per le rivincite.
+
+Le pagine HTML contengono già sprite, stile e codice: non serve una connessione a Internet.
+Leggi README-CSV-Review.md per le fonti dei dati e i limiti.
+
+Nota sulla traduzione: nomi di Pokémon, mosse, abilità e strumenti seguono la localizzazione italiana ufficiale dei giochi Pokémon. I nomi propri degli allenatori restano invariati.

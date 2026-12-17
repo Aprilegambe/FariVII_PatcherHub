@@ -1,0 +1,19 @@
+# Note sulla guida del giocatore di Heartfelt Gold — v1.0.15
+
+Apri `index.html` in locale, oppure usa la guida pubblicata su https://trinsic64.github.io/Heartfelt-Gold/ (in inglese). Le due pagine HTML includono sprite, stile e codice. Le rivincite hanno una pagina separata; le lotte bonus restano con gli allenatori della storia. Il primo giro di Superquattro e Campione segue le otto Medaglie, mentre il secondo giro e le relative lotte bonus seguono la Palestra n. 16 di Blue.
+
+Questa guida copre entrambe le varianti di telecamera della v1.0.15 presenti in `release.json`. Ogni patch è stata decodificata partendo dalla ROM USA pulita documentata e corrisponde all'hash della build di hg-engine.
+
+Le tabelle degli allenatori includono 3 modifiche alle squadre rispetto alla guida v1.0.13. Le tabelle degli allenatori usano gli archivi compilati degli allenatori e il corrispondente sorgente `HG-Engine/data/Trainers.c`. Il Trainer 0 interno fittizio è omesso. Vedi `Scripted-Trainer-Audit.md` per le collocazioni delle lotte e le prove sui limiti di livello. Il Grande Magazzino di Fiordoropoli vende lo Sciroppomo (Syrupy Apple), e Bottintesta al Percorso 33 include tutti e tre i Manti di Burmy. Gli strumenti tenuti dai Pokémon selvatici corrispondono all'istantanea aggiornata di `HG-Engine/data/Species.c`, comprese le righe specifiche delle forme. Gli strumenti a terra provengono dall'estrazione degli eventi Release-v2 e dalla tabella dei parametri degli strumenti nascosti. Due oggetti visibili a terra hanno un'identità non risolta. I livelli degli incontri statici seguono la guida Markdown rivista, compresi gli eventi di Suicune della v31. Il comando di Victini slegato nella Grotta Unione è escluso. Le aree di provenienza sono ricostruite tramite i passaggi in ingresso o gli oggetti evento della stessa mappa; i dati di script e di posizionamento da soli non stabiliscono raggiungibilità né condizioni di sblocco. Non tutte le righe della guida sono state verificate singolarmente in gioco.
+
+Le schede degli allenatori mostrano lo sprite, l'abilità e il tipo della Mega in lotta dove le tabelle di Megapietre/forme della build risolvono una specie Mega; il CSV degli allenatori mantiene la specie base della squadra salvata nella ROM. Quattro Tatsugiri con Tatsugirite e la Floette di Blue con Floettite mantengono la visualizzazione base, perché le forme di destinazione configurate non si risolvono in specie Mega in questa build.
+
+Le righe della merce mostrano il prezzo dal file itemdata.c della build. L'atlante dei negozi raggruppa 31 banchi in 30 schede su 21 località. I grandi magazzini hanno schede separate per piani e banchi con nome. I nomi delle mosse delle macchine vengono da `MachineMoves.c` e `Moves.c` del motore. I prezzi non sono stati verificati con un acquisto reale in gioco.
+
+Il Pokédex usa le tabelle di specie, abilità e set di mosse del motore. Le forme usano le regole di ereditarietà dei set di mosse del motore. Gli elenchi di macchine e Insegnamosse riflettono la compatibilità nella build.
+
+Vedi `Release-v22-Item-Audit.md` per la verifica degli strumenti. `Item-Locations.csv` è il vecchio elenco di strumenti di Retiled Expansion e resta come riferimento storico. Le righe di incontro specifiche delle forme e le icone delle evoluzioni sono state risolte rispetto agli ID di specie del motore. La build v31 include le telecamere dinamiche e mantiene le due opzioni Camera 0.
+
+## Nota sulla localizzazione
+
+I nomi di Pokémon, mosse, abilità, strumenti e tipi usano la localizzazione italiana ufficiale dei giochi Pokémon (dati PokeAPI). I nomi dei luoghi di Kanto e Johto seguono le edizioni italiane di Pokémon Oro HeartGold / Argento SoulSilver dove noti. Altezza e peso del Pokédex sono in unità metriche. Le MT diventano MT, le MN restano MN e le DT i Dischi Tecnici. Nei file CSV i valori tecnici (token del motore, ID) restano invariati.

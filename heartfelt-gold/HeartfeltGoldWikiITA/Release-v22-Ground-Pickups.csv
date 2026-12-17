@@ -1,0 +1,419 @@
+﻿Tipo di raccolta,Area,Mappa,Strumento,Quantità,X,Y,Header di mappa,File evento,Indice oggetto,Banco di script,Voce di script,Verifica
+Strumento nascosto a terra,Sentiero dei Rintocchi,D17R1101,Grande Fungo,1,39,20,6,0004,0,0022,8126,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Sentiero dei Rintocchi,D17R1101,Grande Fungo,1,23,7,6,0004,1,0022,8127,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Torre Bruciata,D18R0101,Ultra Ball,1,8,24,7,0005,0,0023,8020,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Torre Bruciata,D18R0101,PS-Su,1,7,26,7,0005,11,0023,7045,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Bruciata,D18R0101,Caramella rara,1,15,9,7,0005,13,0023,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 2,R02,Elisir,1,1045,212,10,0007,5,0169,7040,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 3,R03,Pezzo Stella,1,1095,121,11,0008,1,0175,8145,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 3,R03,Pezzo Stella,1,1100,116,11,0008,2,0175,8138,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 3,R03,Iperpozione,1,1160,105,11,0008,3,0175,8139,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 3,R03,Granradice,1,1132,120,11,0008,11,0175,7296,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 4,R04,Ultra Ball,1,1219,109,12,0009,1,0178,8113,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 4,R04,Grande Fungo,1,1251,123,12,0009,2,0178,8194,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 4,R04,Caramella rara,1,1254,107,12,0009,3,0178,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 6,R06,MT062,1,1291,282,14,0011,5,0184,7389,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 7,R07,Mentalerba,1,1263,226,15,0012,0,0186,7219,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 8,R08,MT041,1,1358,248,16,0013,11,0188,7368,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 9,R09,Etere,1,1422,140,17,0014,1,0190,8105,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 9,R09,MT091,1,1415,136,17,0014,13,0190,7418,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 9,R09,Ricarica totale,1,1413,154,17,0014,14,0190,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 9,R09,Creta Luce,1,1376,143,17,0014,15,0190,7269,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 9,R09,Bendascelta,1,1356,154,17,0014,16,0190,7220,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 10,R10,Carburante,1,1418,183,18,0015,0,0191,8197,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 11,R11,Revitalizzante,1,1371,292,19,0016,1,0197,8104,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 11,R11,MT086,1,1393,292,19,0016,6,0197,7413,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 12,R12,Elisir,1,1415,302,20,0017,2,0199,8112,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 12,R12,Flauto Giallo,1,1411,347,20,0017,9,0199,7066,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 12,R12,Non identificato,,1410,332,20,0017,18,0199,7,Script locale 7 non risolto come consegna di strumento nel banco 0199
+Strumento nascosto a terra,Percorso 13,R13,Calcio,1,1386,377,21,0018,3,0201,8111,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 15,R15,PP-Su,1,1263,423,23,0020,11,0203,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 15,R15,Rosaroma,1,1290,434,23,0020,12,0203,7318,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 17,R17,Etere Max,1,1133,355,25,0022,0,0209,8109,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 17,R17,Elisir Max,1,1129,390,25,0022,1,0209,8110,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 25,R25,Revitalizzante,1,1327,41,29,0026,1,0216,8107,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 25,R25,Fiammosfera,1,1380,36,29,0026,11,0216,7273,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 26,R26,Pepita,1,890,408,30,0027,1,0218,8183,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 26,R26,Focalnastro,1,910,314,30,0027,6,0218,7275,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 27,R27,Revitalizzante,1,858,394,31,0028,1,0221,8181,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 27,R27,Grande Fungo,1,882,396,31,0028,2,0221,8182,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 27,R27,Pepita,1,890,408,31,0028,3,0221,8183,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 27,R27,PP-Max,1,783,407,31,0028,7,0221,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 27,R27,MT002,1,793,407,31,0028,8,0221,7329,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 27,R27,Destincomune,1,843,394,31,0028,9,0221,7280,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 28,R28,Caramella rara,1,874,262,32,0029,0,0223,8115,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 28,R28,MT035,1,865,264,32,0029,0,0223,7362,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 29,R29,Pepita,1,572,390,33,0030,2,0225,8001,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 29,R29,Fortunuovo,1,654,386,33,0030,8,0225,7231,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 30,R30,Pepita,1,572,390,34,0031,4,0227,8001,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 32,R32,Mega Ball,1,460,432,36,0033,3,0232,8005,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 32,R32,Assorbisfera,1,456,365,36,0033,12,0232,7270,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 32,R32,MT009,1,451,401,36,0033,15,0232,7336,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 32,R32,Conchinella,1,475,439,36,0033,16,0232,7253,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 34,R34,Caramella rara,1,363,436,38,0035,3,0237,8007,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 34,R34,Pepita,1,364,438,38,0035,8,0237,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 34,R34,MT063,1,372,390,38,0035,14,0237,7390,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 35,R35,MT066,1,380,317,39,0036,9,0240,7393,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 35,R35,Non identificato,,375,277,39,0036,14,0240,6,Script locale 6 non risolto come consegna di strumento nel banco 0240
+Strumento visibile a terra,Percorso 36,R36,Rapidartigli,1,393,237,40,0037,8,0243,7217,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 38,R38,PS-Su,1,291,175,42,0039,2,0247,8022,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 38,R38,Stolascelta,1,347,175,42,0039,6,0247,7287,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 38,R38,Distraroma,1,297,186,42,0039,7,0247,7255,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 39,R39,PP-Su,1,259,176,43,0040,3,0249,8135,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 39,R39,Cura totale,1,285,231,43,0040,4,0249,8137,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 39,R39,MT060,1,257,187,43,0040,10,0249,7387,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 42,R42,Corpetto assalto,1,472,176,44,0041,6,0252,7640,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 42,R42,Dubbiodisco,1,477,166,44,0041,7,0252,7324,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 42,R42,MT065,1,430,169,44,0041,8,0252,7392,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 43,R43,Etere Max,1,532,138,45,0042,7,0254,7039,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 44,R44,Elisir,1,613,171,46,0043,2,0257,8100,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 44,R44,Absolite,1,564,177,46,0043,8,0257,7677,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 44,R44,Revitalizz. Max,1,593,172,46,0043,9,0257,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 44,R44,Lentiscelta,1,607,162,46,0043,10,0257,7297,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 45,R45,PP-Su,1,649,289,47,0044,1,0258,8101,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 45,R45,PP-Max,1,640,341,47,0044,3,0258,8230,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 45,R45,Creta Luce,1,653,269,47,0044,8,0258,7269,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 45,R45,Pepita,1,647,282,47,0044,9,0258,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 45,R45,Zoomlente,1,645,302,47,0044,10,0258,7276,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 45,R45,Galladite,1,662,242,47,0044,13,0258,7756,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 45,R45,PP-Max,1,645,226,47,0044,14,0258,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 46,R46,PP-Max,1,640,341,48,0045,2,0259,8230,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 46,R46,Bonboncuore,1,611,344,48,0045,6,0259,4,Script locale 4: variabile strumento + routine di raccolta
+Strumento nascosto a terra,Smeraldopoli,T02,Pepita,1,1053,247,50,0047,5,0741,8200,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Plumbeopoli,T03,PP-Su,1,1035,101,51,0048,4,0750,8198,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Plumbeopoli,T03,Superguardia,1,1068,108,51,0048,5,0750,8199,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Plumbeopoli,T03,Revitalizz. Max,1,1038,119,51,0048,6,0750,8227,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Plumbeopoli,T03,Saviocchiali,1,1029,91,51,0048,6,0750,7267,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Celestopoli,T04,Pepita,1,1298,110,52,0049,5,0758,8106,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Aranciopoli,T06,Cura totale,1,1324,306,54,0051,4,0776,8103,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Aranciopoli,T06,Squama Cuore,1,1318,323,54,0051,5,0776,8168,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Aranciopoli,T06,Perla,1,1312,336,54,0051,6,0776,8162,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Aranciopoli,T06,Perla,1,1313,335,54,0051,7,0776,8163,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Aranciopoli,T06,Grande Perla,1,1315,335,54,0051,8,0776,8164,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Aranciopoli,T06,Fortunaroma,1,1321,328,54,0051,12,0776,7319,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Aranciopoli,T06,Vischiopunta,1,1336,327,54,0051,13,0776,7288,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Azzurropoli,T07,MT067,1,1195,226,55,0052,12,0785,7394,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Fucsiapoli,T08,Pepita,1,1232,413,56,0053,4,0807,8134,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Isola Cannella,T09,Caramella rara,1,1030,481,57,0054,2,0815,8114,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Isola Cannella,T09,Ferro,1,1044,506,57,0054,3,0815,8166,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Isola Cannella,T09,Pezzo Stella,1,1041,493,57,0054,4,0815,8167,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isola Cannella,T09,Magmatore,1,1045,497,57,0054,2,0815,7323,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Altopiano Blu,T10,Caramella rara,1,910,209,58,0055,1,0818,8190,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Fiorpescopoli,T21,Pepita,1,572,390,67,0064,2,0850,8001,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Fiorpescopoli,T21,Pepita,1,522,388,67,0064,3,0850,8225,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Violapoli,T22,Poké Ball,1,481,241,73,0070,4,0857,8108,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Violapoli,T22,Fortunpugno,1,504,237,73,0070,5,0857,7256,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Violapoli,T22,PP-Max,1,459,229,73,0070,6,0857,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Azalina,T23,Cura totale,1,421,469,74,0071,6,0866,8006,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Cianwood,T24,Polvostella,1,189,357,75,0072,5,0875,8026,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Olivinopoli,T26,Caramella rara,1,309,256,77,0074,4,0911,8023,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Olivinopoli,T26,Cura totale,1,285,231,77,0074,5,0911,8137,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Olivinopoli,T26,MT057,1,309,250,77,0074,4,0911,7384,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Amarantopoli,T27,Iperpozione,1,385,170,78,0075,4,0920,8012,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Amarantopoli,T27,Etere,1,379,146,78,0075,5,0920,8013,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Amarantopoli,T27,Ultra Ball,1,365,164,78,0075,6,0920,8133,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Lago d’Ira,T29,Ricarica totale,1,511,82,88,0085,2,0938,8036,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Lago d’Ira,T29,Pozione Max,1,542,37,88,0085,3,0938,8102,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Lago d’Ira,T29,MT057,1,498,47,88,0085,11,0938,7384,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Lago d’Ira,T29,Bendascelta,1,538,77,88,0085,12,0938,7220,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Lago d’Ira,T29,MT043,1,506,34,88,0085,13,0938,7370,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Lago d’Ira,T29,Flauto Rosso,1,489,73,88,0085,14,0938,7067,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Lago d’Ira,T29,Lentiscelta,1,555,56,88,0085,15,0938,7297,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Lago d’Ira,T29,Pietralbore,1,555,56,88,0085,17,0938,7109,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Argento,T31,Terrorpanno,1,808,277,90,0087,0,0949,7325,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 19,W19,Grande Perla,1,1210,505,91,0088,0,0958,8180,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 19,W19,Perla,1,1198,468,91,0088,1,0958,8179,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 19,W19,Perla,1,1207,467,91,0088,2,0958,8178,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 19,W19,Revitalizzante,1,1210,456,91,0088,3,0958,8207,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 19,W19,Elisir Max,1,1209,460,91,0088,4,0958,8208,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 19,W19,MT055,1,1209,504,91,0088,17,0958,7382,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 20,W20,Squamabissi,1,1107,485,92,0089,2,0960,8229,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 21,W21,Polvostella,1,1044,412,93,0090,0,0961,8175,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 21,W21,Polvostella,1,1031,419,93,0090,1,0961,8176,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 21,W21,Polvostella,1,1042,439,93,0090,2,0961,8177,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 21,W21,Caramella rara,1,1033,481,93,0090,3,0961,8114,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 40,W40,MT088,1,251,301,94,0091,6,0962,7415,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 41,W41,Polvostella,1,243,336,95,0092,0,0964,8173,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Parco Nazionale,D22R0101,Cura totale,1,53,78,96,0093,3,0025,8035,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Parco Nazionale,D22R0101,MT028,1,24,58,96,0093,0,0025,7355,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Parco Nazionale,D22R0101,Calmanella,1,77,33,96,0093,1,0025,7218,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Parco Nazionale,D22R0101,Revitalizz. Max,1,81,16,96,0093,29,0025,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta Unione,UNION CAVE J,Grande Perla,1,3,74,99,0096,0,0056,8154,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Diglett,D01R0101,Revitalizz. Max,1,28,60,106,0103,0,0005,8056,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Diglett,D01R0101,Calcio,1,3,44,106,0103,1,0005,8224,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Diglett,D01R0101,PP-Max,1,10,58,106,0103,2,0005,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Diglett,D01R0101,Roccioaroma,1,23,75,106,0103,3,0005,7315,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Monte Luna,D02R0101,Revitalizzante,1,24,7,107,0104,0,0007,8195,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Tunnel Roccioso,D05R0101,Elisir Max,1,7,27,108,0105,0,0139,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Tunnel Roccioso,D05R0101,MT056,1,24,20,108,0105,1,0139,7383,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Germoglio,D15R0101,Focalnastro,1,24,16,110,0107,5,0016,7275,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Rovine d’Alfa,D24R0101,Caramella rara,1,422,263,113,0110,4,0037,8149,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Rovine d’Alfa,D24R0101,Minifungo,1,424,278,113,0110,5,0037,8148,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Rovine d’Alfa,D24R0101,Grande Fungo,1,418,314,113,0110,6,0037,8147,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Rovine d’Alfa,D24R0101,Palla Fumo,1,435,274,113,0110,8,0037,7228,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0101,Elisir Max,1,418,273,113,0110,9,0037,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Bosco di Lecci,D36R0101,Cura totale,1,39,12,117,0114,2,0092,8032,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco di Lecci,D36R0101,Etere,1,33,14,117,0114,3,0092,8033,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco di Lecci,D36R0101,Minifungo,1,50,30,117,0114,4,0092,8211,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco di Lecci,D36R0101,Repellente,1,28,26,117,0114,5,0092,8212,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco di Lecci,D36R0101,Grande Fungo,1,10,32,117,0114,6,0092,8213,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Bosco di Lecci,D36R0101,Revitalizz. Max,1,42,73,117,0114,6,0092,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Bosco di Lecci,D36R0101,Cura totale,1,20,30,117,0114,7,0092,7027,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Bosco di Lecci,D36R0101,PP-Max,1,47,16,117,0114,8,0092,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Bosco di Lecci,D36R0101,Calmanella,1,18,36,117,0114,17,0092,7218,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0101,PP-Max,1,34,20,119,0116,0,0139,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0101,Revitalizz. Max,1,67,30,119,0116,1,0139,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Via Gelata,D39R0101,Pozione Max,1,17,18,120,0117,0,0099,8070,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Via Gelata,D39R0101,MN07,1,47,10,120,0117,0,0099,7426,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Gelata,D39R0101,PP-Max,1,53,35,120,0117,3,0099,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Gelata,D39R0101,Ricarica totale,1,53,15,120,0117,5,0099,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Isole Vorticose,D40R0101,Caramella rara,1,47,44,121,0118,0,0139,8073,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isole Vorticose,D40R0101,Plessimetro,1,22,47,121,0118,0,0139,7277,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Vorticose,D40R0101,Mirino,1,48,21,121,0118,1,0139,7232,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0101,Supercolpo,1,45,45,122,0119,0,0105,8076,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0101,Ultra Ball,1,10,39,122,0119,1,0105,8077,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0101,Revitalizzante,1,45,17,122,0119,2,0105,8201,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta di Monte Argento,D41R0101,Ricarica totale,1,54,15,122,0119,0,0105,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta Oscura,D42R0101,Elisir,1,48,16,123,0120,0,0108,8018,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Oscura,D42R0101,MT054,1,14,49,123,0120,1,0108,7381,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Oscura,D42R0101,Monetamuleto,1,42,44,123,0120,2,0108,7223,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Via Vittoria,D43R0101,Cura totale,1,26,35,124,0121,0,0139,8080,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Via Vittoria,D43R0101,Pozione Max,1,18,33,124,0121,1,0139,8079,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Via Vittoria,D43R0101,Revitalizz. Max,1,34,14,124,0121,0,0139,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Vittoria,D43R0101,Luminpolvere,1,35,33,124,0121,1,0139,7213,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Vittoria,D43R0101,Assorbisfera,1,42,40,124,0121,2,0139,7270,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Cascate Tohjo,D45R0101,PP-Su,1,23,12,126,0123,1,0113,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta Celeste,D03R0101,Iperpozione,1,4,40,145,0141,0,0139,8093,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0101,Caramella rara,1,60,44,145,0141,1,0139,8094,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0101,Revitalizzante,1,24,36,145,0141,2,0139,8095,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Celeste,D03R0101,Elisir Max,1,43,18,145,0141,0,0139,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0101,Pepita,1,9,18,145,0141,1,0139,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0101,Ricarica totale,1,21,43,145,0141,2,0139,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0101,Marearoma,1,24,6,145,0141,3,0139,7254,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Isole Spumarine,D11R0101,Fune di fuga,1,56,19,146,0142,0,0139,8088,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco Smeraldo,D46R0101,Etere Max,1,11,71,147,0143,0,0115,8085,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco Smeraldo,D46R0101,Ricarica totale,1,26,41,147,0143,1,0115,8087,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco Smeraldo,D46R0101,Grande Fungo,1,12,46,147,0143,2,0115,8216,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Bosco Smeraldo,D46R0101,Grande Fungo,1,47,46,147,0143,3,0115,8217,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Bosco Smeraldo,D46R0101,Supercolpo,1,23,17,147,0143,1,0115,7056,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Bosco Smeraldo,D46R0101,Flauto Blu,1,42,32,147,0143,2,0115,7065,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Bosco Smeraldo,D46R0101,MT077,1,50,60,147,0143,3,0115,7404,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Bosco Smeraldo,D46R0101,Caramella rara,1,20,49,147,0143,11,0115,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Percorso 47,R47,Polvostella,1,81,396,151,0146,0,0260,8039,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 47,R47,Revitalizzante,1,117,395,151,0146,0,0260,7028,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 47,R47,Ondaroma,1,76,399,151,0146,1,0260,7317,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 47,R47,Flauto Bianco,1,77,366,151,0146,2,0260,7069,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 47,R47,Verispecchio,1,146,375,151,0146,17,0260,7638,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Percorso 47,R47,Corona Galarnoce,1,108,385,151,0146,18,0260,6,Script locale 6: variabile strumento + routine di raccolta
+Strumento visibile a terra,Percorso 48,R48,Pepita,1,75,336,152,0147,0,0261,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta Unione,D25R0102,Revitalizzante,1,24,15,153,0148,0,0057,8155,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Unione,D25R0102,MT039,1,13,44,153,0148,5,0057,7366,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Unione,D25R0102,Difesa X,1,27,30,153,0148,6,0057,7058,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta Unione,D25R0103,Ultra Ball,1,3,81,154,0149,0,0058,8156,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Unione,D25R0103,Calcio,1,4,59,154,0149,1,0058,8157,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Unione,D25R0103,Elisir,1,25,43,154,0149,4,0058,7040,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Unione,D25R0103,Scurolite,1,17,73,154,0149,5,0058,7617,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Germoglio,D15R0103,Monetamuleto,1,11,27,156,0151,4,0018,7223,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta Oscura,D42R0102,Etere Max,1,59,26,176,0169,0,0139,8015,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Oscura,D42R0102,Supercolpo,1,46,51,176,0169,4,0139,7056,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Oscura,D42R0102,Flauto Nero,1,17,25,176,0169,5,0139,7068,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Oscura,D42R0102,Augite nera,1,10,13,176,0169,7,0139,17,Script locale 17: variabile strumento + routine di raccolta
+Strumento visibile a terra,Grotta Oscura,D42R0102,PP-Max,1,51,15,176,0169,8,0139,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Oscura,D42R0102,Revitalizz. Max,1,56,43,176,0169,9,0139,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Pozzo Slowpoke,D26R0102,Cura totale,1,36,19,177,0170,0,0060,8029,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Pozzo Slowpoke,D26R0102,Froslassite,1,34,5,177,0170,8,0060,4,Script locale 4: variabile strumento + routine di raccolta
+Strumento nascosto a terra,Via Vittoria,D43R0102,Revitalizz. Max,1,15,27,178,0171,0,0109,8185,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Via Vittoria,D43R0102,PP-Su,1,28,38,178,0171,1,0109,8186,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Via Vittoria,D43R0102,Ultra Ball,1,57,42,178,0171,2,0109,8189,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Via Vittoria,D43R0102,MT026,1,13,24,178,0171,0,0109,7353,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Vittoria,D43R0102,Ricarica totale,1,44,24,178,0171,1,0109,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Vittoria,D43R0102,Lucarite,1,31,36,178,0171,4,0109,7673,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Via Vittoria,D43R0103,Iperpozione,1,59,40,179,0172,0,0110,8187,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Via Vittoria,D43R0103,Zinco,1,43,18,179,0172,1,0110,8188,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Via Vittoria,D43R0103,MT079,1,33,36,179,0172,2,0110,7406,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Vittoria,D43R0103,Caramella rara,1,25,15,179,0172,3,0110,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Pozzo Slowpoke,D26R0103,MT018,1,25,9,181,0174,1,0061,7345,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Fiordoropoli,T25R1101,MT078,1,2,15,183,0176,10,0906,7405,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Radio,D23R0104,Ultra Ball,1,25,7,188,0181,8,0032,7002,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Fiordoropoli,D37R0103,Antiparalisi,1,1,9,200,0193,0,0095,8052,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Fiordoropoli,D37R0103,Superpozione,1,13,14,200,0193,1,0095,8053,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Fiordoropoli,D37R0103,Antidoto,1,20,11,200,0193,2,0095,8067,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Fiordoropoli,D37R0103,Monetamuleto,1,27,3,200,0193,18,0095,7223,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Fiordoropoli,D37R0103,Etere,1,17,23,200,0193,19,0095,7038,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Fiordoropoli,D37R0105,Pozione Max,1,12,11,202,0195,0,0097,8068,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Fiordoropoli,D37R0105,Revitalizzante,1,27,13,202,0195,1,0097,8069,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Fiordoropoli,D37R0105,MT082,1,21,15,202,0195,4,0097,7409,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Fiordoropoli,D37R0105,Etere Max,1,28,23,202,0195,5,0097,7039,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Fiordoropoli,D37R0105,Ultra Ball,1,6,7,202,0195,6,0097,7002,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Bruciata,D18R0102,MT012,1,5,6,217,0204,11,0024,7339,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Faro,D27R0103,Caramella rara,1,2,2,221,0207,0,0063,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Faro,D27R0104,Iperpozione,1,5,14,222,0208,0,0139,8066,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Faro,D27R0104,Etere,1,14,13,222,0208,3,0139,7038,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Faro,D27R0105,MT087,1,2,13,223,0209,2,0064,7414,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Faro,D27R0106,Superrepellente,1,11,3,224,0210,2,0065,7076,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Via Gelata,D39R0102,Revitalizzante,1,15,47,237,0223,0,0100,8228,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Via Gelata,D39R0102,Glalite,1,13,48,237,0223,5,0100,7763,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Via Gelata,D39R0103,Carburante,1,26,26,238,0224,0,0101,8071,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Via Gelata,D39R0103,MT072,1,57,24,238,0224,4,0101,7399,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Gelata,D39R0103,Elisir Max,1,15,15,238,0224,5,0101,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Gelata,D39R0103,Ricarica totale,1,5,12,238,0224,6,0101,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Via Gelata,D39R0104,Gelomai,1,12,13,239,0225,1,0139,7246,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Isole Vorticose,D40R0102,Ultra Ball,1,63,45,242,0228,0,0102,8074,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Isole Vorticose,D40R0102,Superrepellente,1,67,8,242,0228,1,0102,8191,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Isole Vorticose,D40R0102,Revitalizzante,1,72,20,242,0228,2,0102,8193,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isole Vorticose,D40R0102,Ricarica totale,1,26,27,242,0228,1,0102,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Vorticose,D40R0102,Pepita,1,41,14,242,0228,2,0102,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Vorticose,D40R0102,PP-Su,1,19,36,242,0228,3,0102,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Vorticose,D40R0102,Caramella rara,1,70,39,242,0228,4,0102,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Vorticose,D40R0104,Revitalizz. Max,1,25,17,243,0229,1,0103,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Vorticose,D40R0104,Ricarica totale,1,29,25,243,0229,2,0103,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Vorticose,D40R0104,Elisir Max,1,25,30,243,0229,3,0103,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Covo del Team Rocket,D35R0102,Revitalizzante,1,53,16,247,0233,1,0089,8051,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Covo del Team Rocket,D35R0102,Pepita,1,30,28,247,0233,8,0089,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Covo del Team Rocket,D35R0103,Cura totale,1,20,29,248,0234,6,0090,8054,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Covo del Team Rocket,D35R0103,MT046,1,12,18,248,0234,15,0090,7373,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Covo del Team Rocket,D35R0104,MT049,1,32,4,249,0235,12,0091,7376,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Covo del Team Rocket,D35R0104,PP-Max,1,27,18,249,0235,15,0091,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Monte Mortaio,D38R0102,Repellente Max,1,54,68,250,0236,0,0139,8045,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Monte Mortaio,D38R0102,Etere,1,43,20,250,0236,1,0139,8046,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Monte Mortaio,D38R0102,Caramella rara,1,34,74,250,0236,2,0139,8140,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Monte Mortaio,D38R0102,Ultra Ball,1,60,37,250,0236,3,0139,8141,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Monte Mortaio,D38R0102,Pepita,1,61,71,250,0236,4,0139,8142,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Monte Mortaio,D38R0102,Pepita,1,67,28,250,0236,1,0139,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Ferropalla,1,51,31,250,0236,2,0139,7278,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Pozione Max,1,51,43,250,0236,3,0139,7024,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Ferro,1,29,20,250,0236,4,0139,7047,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Revitalizz. Max,1,23,36,250,0236,5,0139,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Gonfioaroma,1,73,47,250,0236,8,0139,7316,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Copertura,1,38,75,250,0236,9,0139,7321,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Revitalizz. Max,1,67,54,250,0236,10,0139,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0102,Elisir Max,1,37,52,250,0236,11,0139,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Monte Mortaio,D38R0103,Ricarica totale,1,53,29,251,0237,0,0139,8047,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Monte Mortaio,D38R0103,Iperpozione,1,42,48,251,0237,1,0139,8143,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Monte Mortaio,D38R0103,Cura totale,1,16,18,251,0237,2,0139,8144,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Monte Mortaio,D38R0103,Caramella rara,1,6,55,251,0237,0,0139,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0103,MT040,1,29,34,251,0237,1,0139,7367,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0103,Elisir,1,16,24,251,0237,2,0139,7040,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0103,Fune di fuga,1,45,15,251,0237,3,0139,7078,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0103,Ricarica totale,1,45,38,251,0237,5,0139,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0103,PP-Su,1,27,14,251,0237,6,0139,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Monte Mortaio,D38R0104,Revitalizz. Max,1,33,15,252,0238,0,0098,8049,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Monte Mortaio,D38R0104,Ultra Ball,1,17,73,252,0238,1,0098,8050,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Monte Mortaio,D38R0104,PP-Su,1,36,66,252,0238,2,0098,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0104,Ricarica totale,1,52,64,252,0238,3,0098,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0104,Etere Max,1,46,45,252,0238,4,0098,7039,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0104,Garchompite,1,11,58,252,0238,5,0098,7683,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Monte Mortaio,D38R0104,Caramella rara,1,40,39,252,0238,6,0098,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Antro del Drago,D44R0102,Revitalizzante,1,14,12,253,0239,0,0111,8081,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Antro del Drago,D44R0102,Elisir Max,1,32,49,253,0239,1,0111,8083,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Antro del Drago,D44R0102,Pozione Max,1,8,22,253,0239,2,0111,8082,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Antro del Drago,D44R0102,Dentedidrago,1,50,34,253,0239,5,0111,7250,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Antro del Drago,D44R0102,Elisir Max,1,7,33,253,0239,7,0111,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Antro del Drago,D44R0102,PP-Max,1,42,16,253,0239,12,0111,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Varco del Dirupo,D48R0101,Grande Perla,1,40,25,279,0250,3,0121,8209,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Pokéathlon Dome,D49,PP-Su,1,52,16,280,0251,0,0122,8159,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Pokéathlon Dome,D49,Proteina,1,20,34,280,0251,1,0122,8160,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Rovine d’Alfa,D24R0212,Polvocura,1,4,8,324,0295,0,0049,7036,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0212,Polvenergia,1,8,8,324,0295,1,0049,7034,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0212,Baccarancia,1,4,12,324,0295,2,0049,7155,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0212,Baccapesca,1,8,12,324,0295,3,0049,7151,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0213,Polvocura,1,4,8,325,0296,0,0050,7036,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0213,Radicenergia,1,8,8,325,0296,1,0050,7035,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0213,Baccacedro,1,4,12,325,0296,2,0050,7158,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0213,Revitalizz. Max,1,8,12,325,0296,3,0050,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0214,Vitalerba,1,4,8,326,0297,0,0051,7037,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0214,Carbonella,1,8,8,326,0297,1,0051,7249,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0214,Assorbisfera,1,4,12,326,0297,2,0051,7270,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0214,Baccamela,1,8,12,326,0297,3,0051,7154,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0215,Polvostella,1,4,8,327,0298,0,0052,7090,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0215,Pezzo Stella,1,8,8,327,0298,1,0052,7091,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0215,Baccamela,1,4,12,327,0298,2,0052,7154,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Rovine d’Alfa,D24R0215,Acqua Magica,1,8,12,327,0298,3,0052,7243,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Olivinopoli,P01R0102,Proteina,1,23,26,330,0301,0,0153,8086,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Olivinopoli,P01R0102,Perla,1,13,16,330,0301,1,0153,8158,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Torre Campana,D17R0103,Pozione Max,1,16,8,333,0304,0,0139,8062,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Torre Campana,D17R0103,Cura totale,1,6,25,333,0304,0,0139,7027,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Campana,D17R0104,PP-Su,1,25,24,334,0305,0,0139,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Torre Campana,D17R0105,Ricarica totale,1,24,20,335,0306,0,0139,8063,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Torre Campana,D17R0105,Caramella rara,1,14,19,335,0306,0,0139,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Campana,D17R0106,Raichuite Y,1,6,7,336,0307,0,0139,15,Script locale 15: variabile strumento + routine di raccolta
+Strumento visibile a terra,Torre Campana,D17R0106,Elisir Max,1,13,16,336,0307,1,0139,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Campana,D17R0107,Revitalizz. Max,1,23,7,337,0308,0,0020,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Campana,D17R0108,Ricarica totale,1,6,6,338,0309,0,0139,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Campana,D17R0108,Elisir Max,1,17,14,338,0309,1,0139,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Torre Campana,D17R0108,Pepita,1,19,24,338,0309,2,0139,7092,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta della Scogliera,D50R0101,Ultra Ball,1,9,30,342,0313,0,0129,8226,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Aranciopoli,P01R0104,Ferro,1,26,20,387,0344,0,0155,8084,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 10,R10R0101,MT069,1,1411,205,388,0345,2,0194,7396,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Accesso al Parco Lotta,D32R0102,Caramella rara,1,24,21,411,0367,0,0081,8161,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Percorso 2,R02R0101,Ricarica totale,1,1053,129,414,0370,3,0170,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Monte Luna,D02R0103,Revitalizz. Max,1,36,2,449,0404,0,0009,8196,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0102,Ultra Ball,1,44,23,450,0405,0,0139,8096,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0102,PP-Su,1,55,40,450,0405,1,0139,8117,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0102,Grande Perla,1,45,39,450,0405,2,0139,8118,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0102,Zinco,1,53,30,450,0405,3,0139,8119,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0102,Cura totale,1,56,24,450,0405,4,0139,8120,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0102,Proteina,1,6,18,450,0405,5,0139,8221,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Celeste,D03R0102,PP-Su,1,8,25,450,0405,0,0139,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0102,MT024,1,56,17,450,0405,1,0139,7351,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0102,Bizzoaroma,1,39,33,450,0405,2,0139,7314,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0102,PP-Su,1,12,32,450,0405,11,0139,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta Celeste,D03R0103,Revitalizz. Max,1,14,12,451,0406,0,0011,8121,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0103,Ultra Ball,1,26,19,451,0406,1,0011,8123,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta Celeste,D03R0103,Pepita,1,39,11,451,0406,2,0011,8124,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Celeste,D03R0103,Revitalizz. Max,1,31,6,451,0406,0,0011,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0103,Elettritore,1,58,8,451,0406,1,0011,7322,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0103,Mewtwoite Y,1,56,16,451,0406,13,0011,7663,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0103,Caramella rara,1,5,32,451,0406,14,0011,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0103,PP-Max,1,28,26,451,0406,15,0011,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Celeste,D03R0103,Fangopece,1,57,39,451,0406,16,0011,7281,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Tunnel Roccioso,D05R0102,PS-Su,1,25,34,452,0407,0,0139,8169,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Tunnel Roccioso,D05R0102,PP-Su,1,31,21,452,0407,0,0139,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Tunnel Roccioso,D05R0102,Revitalizzante,1,24,5,452,0407,1,0139,7028,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Tunnel Roccioso,D05R0102,Revitalizz. Max,1,33,33,452,0407,17,0139,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Tunnel Roccioso,D05R0102,Elisir Max,1,15,31,452,0407,18,0139,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Isole Spumarine,D11R0102,Antigelo,1,19,17,453,0408,0,0013,8089,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isole Spumarine,D11R0102,Presartigli,1,22,4,453,0408,6,0013,7286,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Spumarine,D11R0102,Ricarica totale,1,29,9,453,0408,8,0013,7023,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Isole Spumarine,D11R0103,Perla,1,5,7,454,0409,0,0139,8090,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Isole Spumarine,D11R0103,Perla,1,42,18,454,0409,1,0139,8091,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isole Spumarine,D11R0103,PP-Su,1,19,25,454,0409,3,0139,7051,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Isole Spumarine,D11R0104,Revitalizz. Max,1,38,27,455,0410,0,0139,8092,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Isole Spumarine,D11R0104,Caramella rara,1,10,9,455,0410,1,0139,8210,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isole Spumarine,D11R0104,Revitalizzante,1,21,22,455,0410,7,0139,7028,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Spumarine,D11R0104,Grande Perla,1,21,11,455,0410,8,0139,7089,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Isole Spumarine,D11R0105,Zinco,1,27,22,456,0411,0,0014,8223,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isole Spumarine,D11R0105,Ultra Ball,1,29,4,456,0411,0,0014,7002,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Isole Spumarine,D11R0105,MT013,1,42,8,456,0411,1,0014,7340,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0102,Caramella rara,1,28,41,459,0413,0,0139,8165,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0102,Etere Max,1,23,12,459,0413,1,0139,8204,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0102,Iperpozione,1,20,40,459,0413,2,0139,8205,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta di Monte Argento,D41R0102,Puroaroma,1,31,40,459,0413,0,0139,7320,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta di Monte Argento,D41R0102,Caramella rara,1,10,40,459,0413,1,0139,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta di Monte Argento,D41R0103,MT076,1,15,45,460,0414,0,0139,7403,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta di Monte Argento,D41R0103,Charizardite X,1,27,46,460,0414,1,0139,7660,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta di Monte Argento,D41R0104,Abilcintura,1,5,5,461,0415,0,0139,7268,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0105,Ultra Ball,1,18,1,462,0416,0,0106,8202,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0105,Iperpozione,1,2,1,462,0416,1,0106,8203,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0106,Pozione Max,1,2,19,463,0417,0,0139,8078,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0106,Ferro,1,38,2,463,0417,1,0139,8222,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta di Monte Argento,D41R0106,Elisir Max,1,17,11,463,0417,0,0139,7041,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta di Monte Argento,D41R0106,Revitalizz. Max,1,25,7,463,0417,1,0139,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta di Monte Argento,D41R0106,Charizardite Y,1,17,37,463,0417,7,0139,7678,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta di Monte Argento,D41R0106,PP-Max,1,37,17,463,0417,8,0139,7053,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Grotta di Monte Argento,D41R0107,Revitalizz. Max,1,24,2,464,0418,0,0139,8206,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Isole Vorticose,D40R0106,Caramella rara,1,14,27,486,0439,0,0139,7050,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Parco Nazionale,D22R0102,Cura totale,1,53,78,487,0440,3,0026,8035,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Parco Nazionale,D22R0102,MT028,1,24,58,487,0440,0,0026,7355,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Parco Nazionale,D22R0102,Calmanella,1,77,33,487,0440,1,0026,7218,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Parco Nazionale,D22R0102,Revitalizz. Max,1,81,16,487,0440,12,0026,7029,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento nascosto a terra,Monte Luna,D02R0104,Revitalizz. Max,1,36,2,513,0465,1,0010,8196,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento nascosto a terra,Percorso 5,R05R0202,Ricarica totale,1,5,14,532,0484,0,0181,8057,Tabella dei parametri degli strumenti nascosti (Release)
+Strumento visibile a terra,Grotta Misteriosa,KYUREM,Cuneo DNA,1,44,7,592,0543,1,1069,7628,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Misteriosa,KYUREM,Cuneo DNA,1,52,7,592,0543,2,1069,7629,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Grotta Misteriosa,ZYGARDE,Teca Zygarde,1,75,79,609,0560,1,1103,7847,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Ultramondo,SOLGALEO,Necrosolix,1,13,11,616,0567,1,1117,7943,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Ultramondo,SOLGALEO,Necrosolix,1,19,11,616,0567,2,1117,7945,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Ultramondo,LUNALA,Necrolunix,1,13,11,617,0568,1,1119,7944,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Ultramondo,LUNALA,Necrolunix,1,19,11,617,0568,2,1119,7946,Script della Poké Ball strumento n. 7000 + ID dello strumento
+Strumento visibile a terra,Paradiso dei Fiori,FLWR PARADISE,Gracidea,1,980,497,620,0571,1,1125,7466,Script della Poké Ball strumento n. 7000 + ID dello strumento
