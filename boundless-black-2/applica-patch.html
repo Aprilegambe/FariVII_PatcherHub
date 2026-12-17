@@ -83,6 +83,13 @@ button.danger{background:#3a202b;color:#ffb5b5;border:1px solid #75404a}
 .progress-track{background:var(--line)}.progress-bar{background:var(--accent)}
 @media(max-width:720px){.hubbar{align-items:flex-start;flex-direction:column}.hub-links{gap:7px}.top{grid-template-columns:1fr;gap:20px}.hero-art{height:230px}.card{padding:16px}.choices{grid-template-columns:1fr}.choice{min-height:0}.row button{flex-basis:100%}.filebox{padding:18px 12px}.filebox input[type=file]{font-size:.82rem}.filebox input[type=file]::file-selector-button{display:block;margin:0 auto 10px}}
 
+/* Selettore ROM uniforme con gli altri patcher della Hub */
+.filebox.drop{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;margin:16px 0;padding:22px 18px;border:1px dashed var(--accent);border-radius:15px;background:var(--panel2);text-align:center;cursor:pointer}
+.filebox.drop input[type=file]{display:block;width:100%;max-width:100%;min-width:0;margin:0 auto;color:var(--muted);font:inherit;text-align:left}
+.filebox.drop input[type=file]::file-selector-button{display:block;width:100%;margin:0 0 12px;padding:14px 16px;text-align:center;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.filebox.drop .filename{display:block;width:100%;min-width:0;margin-top:12px;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:720px){.filebox.drop{padding:18px 12px}.filebox.drop input[type=file]{font-size:.82rem}}
+
 /* Accessibilità tastiera e movimento ridotto */
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent,var(--electric));outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -97,7 +104,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="card">
  <div class="row"><h2>1. ROM originale</h2><span class="tag" id="savedTag">Controllo memoria…</span></div>
  <div class="rom-warning"><strong>ATTENZIONE: devi caricare la ROM originale, senza modifiche.</strong><p>Serve una copia pulita del gioco base, identica a quella di partenza: non deve essere già tradotta, patchata, modificata o personalizzata in alcun modo. Non caricare una ROM che hai già elaborato con altre patch o hack. Il sito applicherà tutte le modifiche necessarie partendo da zero.</p><p><strong>In breve:</strong> seleziona il file .nds originale, mai modificato. Se lo carichi in formato ZIP, all'interno deve esserci quella stessa ROM pulita.</p></div>
- <div class="filebox"><input id="romFile" type="file" accept=".nds,.zip"><div id="romName" class="filename">Nessuna ROM salvata</div></div>
+ <label class="filebox drop" for="romFile"><input id="romFile" type="file" accept=".nds,.zip,application/octet-stream"><div id="romName" class="filename">Nessuna ROM salvata</div></label>
  <div class="row"><button id="saveBtn" class="secondary" type="button" disabled>Salva ROM su questo dispositivo</button><button id="removeBtn" class="danger" type="button">Elimina ROM salvata</button></div>
  <div id="romStatus" class="status">La ROM rimane sul dispositivo: non viene caricata su GitHub.</div>
 </section>
