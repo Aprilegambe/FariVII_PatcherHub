@@ -5,7 +5,7 @@
   "outputs": {
     "english": "EDD59D15",
     "italian": "C6BFCC99",
-    "all_in_one": "51B31FB2"
+    "definitive": "51B31FB2"
   },
   "history": [
     {
@@ -13,12 +13,12 @@
       "type": "output_crc32",
       "english": "EDD59D15",
       "italian_measured": "C6BFCC99",
-      "all_in_one_measured": "51B31FB2",
+      "definitive_measured": "51B31FB2",
       "previous_reference_values": {
         "italian": "4E855293",
-        "all_in_one": "AA56F563"
+        "definitive": "AA56F563"
       },
-      "note": "I valori italian_measured e all_in_one_measured sono quelli ottenuti dall'utente applicando le patch. I valori in previous_reference_values erano stati indicati in precedenza come attesi, ma sono stati smentiti dalle misurazioni."
+      "note": "I valori italian_measured e definitive_measured sono quelli ottenuti dall'utente applicando le patch. I valori in previous_reference_values erano stati indicati in precedenza come attesi, ma sono stati smentiti dalle misurazioni."
     },
     {
       "version": "1.0.10",
@@ -26,9 +26,9 @@
       "english": "244B8704",
       "italian_earlier": "17BC6BE3",
       "italian_later": "B1E97441",
-      "all_in_one_earlier": "53B6B4AA",
-      "all_in_one_later": "4AD7AB6F",
-      "all_in_one_measured_later": "1B1F729D",
+      "definitive_earlier": "53B6B4AA",
+      "definitive_later": "4AD7AB6F",
+      "definitive_measured_later": "1B1F729D",
       "note": "Storico di valori comunicati in momenti diversi. 1B1F729D è stato misurato dall'utente come risultato della Definitiva; la relativa patch BPS non risultava caricata in quel momento."
     },
     {
