@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mancussso.github.io/FariVII_PatcherHub/sitemap.xml
