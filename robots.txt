@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aprilegambe.github.io/FariVII_PatcherHub/sitemap.xml
+Sitemap: https://mancussso.github.io/FariVII_PatcherHub/sitemap.xml
