@@ -92,7 +92,7 @@ async function choose(f){
    if(f._fromStorage&&db)await deleteSavedRom();
    if(token!==validationToken)return;
    input.value='';$('selected').textContent='';selected=null;updateMemoryUI();
-   setRomStatus('ROM rifiutata: CRC32 non corrispondente.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'bad');status('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'error');
+   setRomStatus('ROM rifiutata: CRC32 non corrispondente.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 della ROM caricata: '+actual.toUpperCase(),'bad');status('ROM rifiutata: file non compatibile.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 della ROM caricata: '+actual.toUpperCase(),'error');
    return;
   }
   selected=f;updateMemoryUI();updateButtonLabel();button.disabled=false;
