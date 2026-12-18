@@ -303,7 +303,7 @@ $('applyBtn').onclick=async()=>{
    buffer=result.buffer;
    setStatus(stages[i].name+' applicata correttamente. Proseguo con il passaggio successivo…','good');
   }
-  const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA':'Boundless Black 2 DEFINITIVE';
+  const chosenName=chosen==='eng'?'Boundless Black 2 ENG':chosen==='ita'?'Boundless Black 2 ITA v15':'Boundless Black 2 DEFINITIVE v15';
   const blob=new Blob([buffer],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=chosenName+'.nds';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   setStatus('Completato! '+chosenName+' è stata generata e il download è partito.','good');
@@ -312,4 +312,5 @@ $('applyBtn').onclick=async()=>{
 };
 (async()=>{try{db=await openDB();const saved=await dbGet();if(saved&&saved.blob){const actual=await calculateFileCrc32(saved.blob);if(actual===EXPECTED_ROM_CRC){savedRom=saved;setRomUI();$('romStatus').textContent='ROM salvata recuperata e verificata. CRC32: '+actual.toUpperCase();$('romStatus').className='status good';setStatus('ROM recuperata dalla memoria locale e verificata. Scegli la versione da applicare.','good');}else{await dbDelete();savedRom=null;setRomUI();$('romStatus').textContent='La ROM salvata non è compatibile ed è stata eliminata.';setStatus('ROM salvata rifiutata.\nCRC32 richiesto: '+EXPECTED_ROM_CRC.toUpperCase()+'\nCRC32 rilevato: '+actual.toUpperCase(),'bad');}}else{setRomUI();setStatus('Carica una ROM originale per iniziare.');}}catch(e){$('savedTag').textContent='Memoria non disponibile';setStatus('Il browser non supporta la memoria locale richiesta: '+e.message,'bad')}})();
 </script>
+<script src="../patch-update.js" defer></script>
 </body></html>
