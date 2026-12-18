@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boundless Black 2 — Damage Calculator &amp; Gen 5 AI</title>
+  <link rel="icon" type="image/png" href="../img/ae391b597d2758a3.png">
+  <link rel="stylesheet" href="calc-app.css?v=89fecf373cab6d5d">
+<meta name="description" content="Calculate Pokémon Boundless Black 2 battle damage with ROM-based trainer teams, IVs, EVs, difficulty settings and Gen 5 AI. Import your save or build a team.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boundless Black 2">
+<meta property="og:title" content="Boundless Black 2 — Damage Calculator &amp; Gen 5 AI">
+<meta property="og:description" content="Calculate Pokémon Boundless Black 2 battle damage with ROM-based trainer teams, IVs, EVs, difficulty settings and Gen 5 AI. Import your save or build a team.">
+<meta property="og:url" content="https://b4yaa.github.io/boundless-black-2/docs/calc/">
+<meta property="og:image" content="https://b4yaa.github.io/boundless-black-2/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://b4yaa.github.io/boundless-black-2/docs/calc/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Boundless Black 2 — Damage Calculator & Gen 5 AI","description":"Calculate Pokémon Boundless Black 2 battle damage with ROM-based trainer teams, IVs, EVs, difficulty settings and Gen 5 AI. Import your save or build a team.","url":"https://b4yaa.github.io/boundless-black-2/docs/calc/","inLanguage":["en","fr","it","es","ja"],"isPartOf":{"@type":"WebSite","name":"Boundless Black 2 — Documentation","url":"https://b4yaa.github.io/boundless-black-2/"}}</script>
+</head>
+<body>
+  <header class="c-top">
+    <a class="c-brand" href="../index.html">Boundless Black 2 <span>· Calc</span></a>
+    <div class="c-nav">
+      <a class="c-link" id="c-back-wiki" href="../index.html">← Wiki</a>
+      <a class="c-link" id="c-go-profile" href="../index.html#profile">Profile</a>
+      <label class="c-btn" id="c-direct-sav-lbl">
+        <span id="c-direct-sav-txt">.sav / .dsv</span>
+        <input type="file" id="c-direct-sav" accept=".sav,.dsv" hidden>
+      </label>
+      <button type="button" class="c-btn c-live-btn" id="c-live-sync" aria-pressed="false">
+        <span class="c-live-dot" id="c-live-dot"></span>
+        <span id="c-live-sync-txt">Live Sync</span>
+      </button>
+      <button type="button" class="c-btn c-vtog" id="c-viz-toggle" aria-expanded="false">⚙ Visualization</button>
+      <select id="c-lang" class="c-select" aria-label="Language"><option value="it">Italiano</option></select>
+    </div>
+  </header>
+
+  <div class="c-viz-drawer" id="c-viz-drawer" hidden></div>
+
+  <main class="c-wrap" id="c-root">
+    <div class="c-status-msg" id="c-loading">…</div>
+  </main>
+
+  <footer class="c-foot">
+    Implementations &amp; Boundless Black 2 adaptations by <strong>Low priority</strong>, using the <a href="https://github.com/smogon/damage-calc" target="_blank" rel="noopener">Smogon Damage Calculator</a> base.
+  </footer>
+  <script>
+    (function(){
+      var q = new URLSearchParams(location.search).get('lang') || localStorage.getItem('bb2-language-v1') || (navigator.language||'en').split('-')[0];
+      var l = q.toLowerCase();
+      var msgs = {
+        it: 'Caricamento dati ROM di Boundless Black 2…',
+        es: 'Cargando los datos de la ROM de Boundless Black 2…',
+        ja: 'Boundless Black 2 のROMデータを読み込み中…',
+        fr: 'Chargement des données ROM de Boundless Black 2…',
+        en: 'Loading Boundless Black 2 ROM data…'
+      };
+      var el = document.getElementById('c-loading');
+      if (el) el.textContent = msgs[l] || msgs.en;
+    })();
+  </script>
+
+  <datalist id="dl-species"></datalist>
+  <datalist id="dl-moves"></datalist>
+  <datalist id="dl-abilities"></datalist>
+  <datalist id="dl-items"></datalist>
+
+  <script src="../profile-save-reader.js?v=93f12af90ca62c56"></script>
+  <script src="bb2-calc-engine.js?v=32c17676682f5ba6"></script>
+  <script src="bb2-calc-adapter.js?v=61636719f0b314be"></script>
+  <script src="bb2-gen5-ai.js?v=bfc5f079b3fbf380"></script>
+  <script src="bb2-calc-app.js?v=f01719c68e8f7534"></script>
+  <script src="../js/stats.js?v=a4a12ef8e14ca43f" defer></script>
+<script src="../js/android-release.js?v=c8d175d9af8e919c" defer></script>
+</body>
+</html>
