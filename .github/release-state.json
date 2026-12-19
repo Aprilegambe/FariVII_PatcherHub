@@ -1,0 +1,69 @@
+{
+  "boundless-black-2": {
+    "version": "1.1.0 v15",
+    "base": "1.1.0",
+    "patches": {
+      "eng": {
+        "path": "PATCH/INGLESE/boundless-black-2-v1.1.0.xdelta",
+        "download": "boundless-black-2-v1.1.0.xdelta",
+        "format": "xdelta",
+        "size": 76218083,
+        "version": "1.1.0"
+      },
+      "ita": {
+        "path": "PATCH/ITALIANO/BB2_1.1.0_ITA.bps",
+        "download": "BB2_1.1.0_ITA_v15.bps",
+        "format": "bps",
+        "size": 8092842,
+        "version": "1.1.0 v15"
+      },
+      "def": {
+        "path": "PATCH/DEFINITIVE/BB2_1.1.0_DEFINITIVE.bps",
+        "download": "BB2_1.1.0_DEFINITIVE_v15.bps",
+        "format": "bps",
+        "size": 58894025,
+        "version": "1.1.0 v15"
+      }
+    }
+  },
+  "heartfelt-gold": {
+    "version": "1.0.15",
+    "base": "1.0.15",
+    "patches": {
+      "eng": {
+        "path": "PATCH/INGLESE/Heartfelt-Gold-v1.0.15-Patch-Zoomed-In.xdelta",
+        "download": "Heartfelt-Gold-v1.0.15-Patch-Zoomed-In.xdelta",
+        "format": "xdelta",
+        "size": 39597405,
+        "version": "1.0.15"
+      },
+      "ita": {
+        "path": "PATCH/ITALIANO/HFG_1.0.15_ITA.xdelta",
+        "download": "HFG_1.0.15_ITA.xdelta",
+        "format": "xdelta",
+        "size": 13791835,
+        "version": "1.0.15"
+      }
+    }
+  },
+  "platinum-reforged": {
+    "version": "0.7.3",
+    "base": "0.7.3",
+    "patches": {
+      "eng": {
+        "path": "PATCH/INGLESE/platino_reforged_7.3eng.xdelta",
+        "download": "platino_reforged_7.3eng.xdelta",
+        "format": "xdelta",
+        "size": 40354473,
+        "version": "0.7.3"
+      },
+      "ita": {
+        "path": "PATCH/ITALIANO/PlatinumReforgedITA.bps",
+        "download": "PlatinumReforgedITA.bps",
+        "format": "bps",
+        "size": 24840106,
+        "version": "0.7.3"
+      }
+    }
+  }
+}
