@@ -9,6 +9,7 @@ import re
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import time
 import zlib
@@ -376,5 +377,19 @@ def main():
             else:
                 print("Test riuscito: nessun file pubblicato e nessuna bozza modificata.")
 
+def verify_installation():
+    check_pages()
+    releases()  # Verify API access without displaying or modifying private draft data.
+    state = json.loads(STATE.read_text())
+    for game, current in state.items():
+        for p in current["patches"].values():
+            path = Path(game) / p["path"]
+            require(path.is_file() and path.stat().st_size == p["size"],
+                    "Stato non allineato alla repository: " + str(path))
+    print("Configurazione e accesso API verificati. Nessun aggiornamento pubblicato.")
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--verify"]:
+        verify_installation()
+    else:
+        main()

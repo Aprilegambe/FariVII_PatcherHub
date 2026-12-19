@@ -33,6 +33,10 @@ Premi **Run workflow** e lascia il branch `main`.
 
 Premi Run workflow. Apri il run e verifica che sia verde. Il test scarica e
 verifica le patch, simula tutti gli aggiornamenti nel runner e non pubblica nulla.
+Per testare una bozza senza tag (solo test) puoi anche indicare `id:<ID della release>`.
+In una repository pubblica nomi dei run e log di Actions possono essere visibili;
+non inserire dati riservati nei campi. I file allegati alla bozza rimangono privati
+fino alla pubblicazione.
 
 Per programmare, ripeti gli stessi campi ma scegli **programma** e indica
 `publish_at` nel formato `AAAA-MM-GG HH:MM`, ad esempio
@@ -68,6 +72,8 @@ tra patch: testa prima le nuove patch sulla ROM corretta.
 ## Configurazione e manutenzione
 
 GitHub Pages deve usare **Settings → Pages → Deploy from a branch → main / (root)**.
+Quando il codice del manager viene aggiornato su main, parte una verifica non
+distruttiva della configurazione e dell’accesso API.
 Il workflow richiede `contents: write` e `pages: write` sul token integrato di
 GitHub Actions; non occorrono token personali. Se Actions è disabilitato,
 riabilitalo nelle impostazioni della repository. Nel caso di errori controlla
