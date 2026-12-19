@@ -95,6 +95,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .rom-warning{margin:0 0 18px;padding:16px 18px;border:1px solid #d59b43;border-left:5px solid #e6ad4d;border-radius:13px;background:linear-gradient(120deg,#302516,#19160f);color:#fff1d2;font-size:.92rem;line-height:1.55}.rom-warning p{margin:7px 0 0;color:#e8d8b8}.rom-warning strong{color:#ffd27b}
+
+/* Dettagli della versione DEFINITIVE */
+.definitive-info-row{display:flex;justify-content:flex-end;margin-top:8px}
+.definitive-info-row .definitive-info-link{display:inline-flex;align-items:center;gap:6px;padding:8px 0;border:0;border-radius:6px;background:none;color:var(--accent);font:inherit;font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
+.definitive-info-row .definitive-info-link:hover{color:var(--text);transform:none}
+.definitive-dialog{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel),var(--panel2));color:var(--text);box-shadow:0 24px 80px #0009}
+.definitive-dialog::backdrop{background:rgba(0,0,0,.72)}
+.definitive-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.definitive-dialog-header h2{margin:0;color:var(--accent);font-size:1.2rem;line-height:1.4}
+.definitive-dialog-header form{margin:0}
+.definitive-dialog .definitive-close{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;font-size:1.2rem;cursor:pointer}
+.definitive-dialog .definitive-close:hover{border-color:var(--accent);transform:none}
+.definitive-features{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.definitive-features li{padding:10px 12px;margin:0;border:1px solid var(--line);border-radius:10px;background:#0e171f;color:var(--muted);font-size:.9rem;line-height:1.45}
+.definitive-features strong{display:block;color:var(--text);margin-bottom:3px}
+@media(max-width:720px){.definitive-info-row{justify-content:flex-start}.definitive-dialog{padding:16px}}
 </style>
 </head>
 <body>
@@ -116,11 +132,40 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <label class="choice"><input type="radio" name="version" value="ita"><span><strong>Boundless ITA</strong><small>ROM originale → inglese → italiano</small></span></label>
   <label class="choice"><input type="radio" name="version" value="def"><span><strong>Boundless DEFINITIVE</strong><small>ROM originale → inglese → italiano → DEFINITIVE</small></span></label>
  </div>
+ <div class="definitive-info-row"><button type="button" class="definitive-info-link" id="definitiveInfo" aria-haspopup="dialog" aria-controls="definitiveDialog"><span aria-hidden="true">ⓘ</span> Scopri le funzionalità della DEFINITIVE</button></div>
  <button id="applyBtn" type="button" disabled>Applica la versione selezionata</button>
  <div id="status" class="status">Carica o recupera una ROM salvata per iniziare.</div>
 </section>
 <p class="foot">Le patch vengono applicate direttamente nel browser. La ROM resta sul tuo dispositivo e non viene caricata su un server.</p>
 </main>
+<dialog class="definitive-dialog" id="definitiveDialog" aria-labelledby="definitiveTitle">
+ <div class="definitive-dialog-header">
+  <h2 id="definitiveTitle">Funzionalità esclusive della DEFINITIVE</h2>
+  <form method="dialog"><button class="definitive-close" type="submit" aria-label="Chiudi" autofocus>✕</button></form>
+ </div>
+ <ul class="definitive-features">
+  <li><strong>PC ovunque</strong>Accesso ai Pokémon nel PC da qualsiasi luogo.</li>
+  <li><strong>Sfondi 3D</strong>Sfondi di lotta tridimensionali.</li>
+  <li><strong>Selvatici visibili</strong>Pokémon selvatici visibili sulla mappa.</li>
+  <li><strong>Informazioni di lotta</strong>Visualizzazione dell'efficacia delle mosse e della percentuale di cattura.</li>
+  <li><strong>Velocizzatore integrato</strong>Possibilità di velocizzare il gioco direttamente.</li>
+  <li><strong>Probabilità shiny nel NaviDex</strong>Visualizzazione della probabilità di incontrare Pokémon cromatici nel NaviDex.</li>
+ </ul>
+</dialog>
+<script>
+(()=>{
+ const trigger=document.getElementById('definitiveInfo');
+ const dialog=document.getElementById('definitiveDialog');
+ trigger.addEventListener('click',()=>dialog.showModal());
+ dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return;
+  const rect=dialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();
+ });
+ dialog.addEventListener('close',()=>trigger.focus());
+})();
+</script>
+
 <script>
 const DB_NAME='rom-patcher-test-db', STORE='roms', KEY='boundless-black-2';
 const BASE='https://mancussso.github.io/FariVII_PatcherHub/';
