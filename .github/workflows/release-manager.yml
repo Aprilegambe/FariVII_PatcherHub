@@ -59,12 +59,36 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Controlla se ci sono release in scadenza
+        id: due
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --slurp > /tmp/farivii-releases.json
+          python3 - <<'PYCODE'
+          import datetime as dt, json, os, re
+          now = dt.datetime.now(dt.timezone.utc)
+          due = False
+          for page in json.load(open('/tmp/farivii-releases.json')):
+              for r in page:
+                  if not r.get('draft'):
+                      continue
+                  m = re.search(r'<!-- FARIVII-SCHEDULE (\{[^\n]*\}) -->', r.get('body') or '')
+                  if m and dt.datetime.fromisoformat(json.loads(m.group(1))['when']) <= now:
+                      due = True
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('due=' + str(due).lower() + '\n')
+          print('Aggiornamento in scadenza' if due else 'Nessuna release in scadenza')
+          PYCODE
       - name: Checkout della versione corrente
+        if: github.event_name == 'workflow_dispatch' || steps.due.outputs.due == 'true'
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
       - name: Gestione release
+        if: github.event_name == 'workflow_dispatch' || steps.due.outputs.due == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/release-manager.py

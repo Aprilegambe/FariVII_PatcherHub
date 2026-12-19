@@ -94,9 +94,11 @@ def build_plan(r, inputs, current):
     version = inputs["version"].strip()
     version_base(version)
     require(game in NAMES, "Seleziona un gioco.")
-    require(r["draft"] and r.get("tag_name"), "Crea una release in bozza con un nuovo tag.")
-    require(not git("ls-remote", "--tags", "origin", f"refs/tags/{r['tag_name']}"),
-            "Il tag esiste già: usa un nuovo tag.")
+    require(r["draft"] and (r.get("tag_name") or inputs["operation"] == "test"),
+            "Crea una release in bozza con un nuovo tag.")
+    if r.get("tag_name"):
+        require(not git("ls-remote", "--tags", "origin", f"refs/tags/{r['tag_name']}"),
+                "Il tag esiste già: usa un nuovo tag.")
     selected = {}
     for key, field in (("eng", "english_asset"), ("ita", "italian_asset"), ("def", "definitive_asset")):
         name = inputs.get(field, "").strip()
@@ -338,7 +340,10 @@ def main():
             return
         mode = inputs["operation"]
         tag = inputs.get("release_tag", "").strip()
-        matches = [r for r in all_releases if r["draft"] and r.get("tag_name") == tag and tag]
+        if mode == "test" and re.fullmatch(r"id:\d+", tag):
+            matches = [r for r in all_releases if r["draft"] and str(r["id"]) == tag[3:]]
+        else:
+            matches = [r for r in all_releases if r["draft"] and r.get("tag_name") == tag and tag]
         require(len(matches) == 1, "Bozza con questo tag non trovata. Salva la release come Draft.")
         r = matches[0]
         if mode == "annulla":
